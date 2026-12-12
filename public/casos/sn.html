@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SN, iniciativa esportiva: UX e Service Design | Katheleen Jesus</title>
+  <meta name="description" content="Estudo de caso de UX e Service Design sobre a estruturação da iniciativa esportiva SN, voltada a jovens de 12 a 17 anos da rede pública.">
+  <link rel="canonical" href="https://katheleenjs.github.io/kj-portfolio/casos/sn.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Katheleen Jesus">
+  <meta property="og:url" content="https://katheleenjs.github.io/kj-portfolio/casos/sn.html">
+  <meta property="og:title" content="SN, iniciativa esportiva: UX e Service Design | Katheleen Jesus">
+  <meta property="og:description" content="Estudo de caso de UX e Service Design sobre a estruturação da iniciativa esportiva SN, voltada a jovens de 12 a 17 anos da rede pública.">
+  <meta property="og:image" content="https://katheleenjs.github.io/kj-portfolio/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+
+  <meta name="theme-color" content="#F5F0E7">
+
+  <link rel="stylesheet" href="./css/sn.css">
+
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/kj-brand.css">
+
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    </style>
+  </noscript>
+
+  <script>
+    /* Tema e idioma antes da pintura (evita flash) */
+    (function () {
+      try {
+        var s = localStorage.getItem("theme");
+        var light = s ? s === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.setAttribute("data-theme", light ? "light" : "dark");
+      } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/micro-interactions.css">
+</head>
+
+<body class="sn-page">
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+
+  <!-- =========================
+       NAV
+  ========================= -->
+
+  <a class="sh-skip" href="#main" data-i18n="common.skip">Pular para o conteúdo</a>
+
+  <header class="sh-header">
+    <nav class="sh-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:common.nav.main">
+      <a class="sh-logo" href="../index.html#home" aria-label="Katheleen Jesus, início" data-i18n-attr="aria-label:common.nav.home">
+        <img class="sh-logo-light" src="assets/images/LogoBlack.png" alt="" width="40" height="40">
+        <img class="sh-logo-dark" src="assets/images/LogoWhite.png" alt="" width="40" height="40">
+      </a>
+
+      <ul class="sh-menu" id="sh-menu">
+        <li><a href="#contexto">Contexto</a></li>
+        <li><a href="#desafio">Desafio</a></li>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#proximas">Próximas etapas</a></li>
+      </ul>
+
+      <div class="sh-actions">
+        <div class="sh-lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.group" data-i18n-skip>
+          <button type="button" data-lang="pt" aria-pressed="true" lang="pt" aria-label="Português">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+        </div>
+
+        <button type="button" class="sh-theme" data-sh-theme aria-label="Ativar modo claro" data-i18n-attr="aria-label:common.theme.toLight" aria-pressed="true">
+          <svg class="sh-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="sh-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+
+        <button type="button" class="sh-menu-toggle" data-sh-menu-toggle aria-label="Abrir menu" data-i18n-attr="aria-label:common.menu.open" aria-expanded="false"
+          aria-controls="sh-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+
+
+  <main id="main" tabindex="-1">
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <header class="hero reveal">
+
+      <div class="hero-meta">
+        <span>UX / Service Design</span>
+        <span>Projeto real · 2026</span>
+      </div>
+
+      <h1>SN</h1>
+
+      <p class="hero-subtitle">
+        Estruturação de uma iniciativa esportiva pensada para ampliar o acesso ao futebol e fortalecer a rotina de
+        jovens em formação.
+      </p>
+
+      <div class="hero-footer">
+        <span>Case de projeto</span>
+        <span>Em desenvolvimento</span>
+      </div>
+
+    </header>
+
+
+    <!-- =========================
+         OVERVIEW
+    ========================= -->
+
+<section class="case-tldr" aria-labelledby="case-tldr-title">
+      <h2 id="case-tldr-title" data-i18n="case.tldr.title">Resumo para recrutadores</h2>
+      <dl>
+        <div><dt data-i18n="case.tldr.problem">Problema / contexto</dt><dd data-i18n="case.tldr.sn.problem"></dd></div>
+        <div><dt data-i18n="case.tldr.role">Meu papel</dt><dd data-i18n="case.tldr.sn.role"></dd></div>
+        <div><dt data-i18n="case.tldr.tools">Ferramentas</dt><dd data-i18n="case.tldr.sn.tools"></dd></div>
+        <div><dt data-i18n="case.tldr.learning">Impacto / aprendizado</dt><dd data-i18n="case.tldr.sn.learning"></dd></div>
+      </dl>
+    </section>
+
+    <section class="section-border reveal">
+
+      <div class="section-label">
+        01 / Overview
+      </div>
+
+      <div class="overview-grid">
+
+        <div class="overview-intro">
+          O SN é uma iniciativa esportiva em fase de estruturação, pensada para jovens de 12 a 17 anos da rede
+          pública de ensino e organizada como uma proposta de acesso, acolhimento e desenvolvimento no esporte.
+        </div>
+
+        <div class="overview-data">
+
+          <div class="data-item">
+            <span class="data-label">Área</span>
+            <span class="data-value">
+              UX / Service Design
+            </span>
+          </div>
+
+          <div class="data-item">
+            <span class="data-label">Segmento</span>
+            <span class="data-value">
+              Esporte
+            </span>
+          </div>
+
+          <div class="data-item">
+            <span class="data-label">Público</span>
+            <span class="data-value">
+              Jovens de 12 a 17 anos
+            </span>
+          </div>
+
+          <div class="data-item">
+            <span class="data-label">Modalidade</span>
+            <span class="data-value">
+              Futebol
+            </span>
+          </div>
+
+          <div class="data-item">
+            <span class="data-label">Status</span>
+            <span class="data-value">
+              Em desenvolvimento
+            </span>
+          </div>
+
+          <div class="data-item">
+            <span class="data-label">Atuação</span>
+            <span class="data-value">
+              Estruturação do serviço
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTEXTO
+    ========================= -->
+
+    <section id="contexto" class="section-border reveal">
+
+      <div class="section-label">
+        02 / Contexto
+      </div>
+
+      <h2 class="section-title">
+        O projeto partiu de uma ideia que precisava ser organizada com clareza e cuidado.
+      </h2>
+
+      <div class="context-grid">
+
+        <div class="context-column">
+
+          <h3>Proposta</h3>
+
+          <p>
+            Oferecer treinos regulares de futebol para jovens da rede pública, considerando não apenas a prática esportiva, mas também a rotina escolar, o acompanhamento do grupo e as condições operacionais para que a iniciativa seja viável.
+          </p>
+
+        </div>
+
+
+        <div class="context-column">
+
+          <h3>Condições iniciais</h3>
+
+          <p>
+            A iniciativa previa atividades três vezes por semana, em períodos que não prejudiquem a rotina escolar, além
+            da busca por espaços, materiais e possíveis parceiros para viabilizar sua operação.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         DESAFIO
+    ========================= -->
+
+    <section id="desafio" class="section-border challenge reveal">
+
+      <div class="section-label">
+        03 / Desafio
+      </div>
+
+      <h2 class="section-title">
+        O que precisava ser estruturado era a própria experiência do serviço.      </h2>
+
+      <p class="challenge-question">
+        Como organizar a iniciativa considerando participantes, operação, recursos, comunicação e possíveis parceiros?
+      </p>
+
+      <p class="challenge-note">
+        O trabalho começou pela organização das informações já existentes e pela identificação dos pontos que ainda
+        precisavam ser definidos, ajustados ou melhor investigados.
+      </p>
+
+    </section>
+
+          <div class="sn-contribution">
+        <div class="sn-contribution-heading">
+          <span class="service-kicker">Minha contribuição</span>
+          <h3>Organizar a proposta antes de tratar o serviço como pronto.</h3>
+        </div>
+        <div class="sn-contribution-content">
+          <p>
+            Organizei as informações disponíveis para tornar visíveis as partes do serviço que ainda precisavam de
+            definição. Estruturei uma jornada preliminar dos participantes e agrupei questões de operação, recursos e
+            possíveis parcerias.
+          </p>
+          <p class="sn-status-note">
+            A jornada é uma hipótese de planejamento, não a descrição de uma iniciativa já em operação.
+          </p>
+        </div>
+      </div>
+
+
+
+    <!-- =========================
+         ESTRUTURA
+    ========================= -->
+
+    <section id="estrutura" class="section-border reveal">
+
+      <div class="section-label">
+        04 / Estrutura do serviço
+      </div>
+
+      <h2 class="section-title">
+        Jornada considerada para o serviço
+      </h2>
+
+      <p class="service-intro">
+        Analisei a proposta como um serviço, considerando não apenas o treino, mas também os momentos de acesso,
+        comunicação, acompanhamento e continuidade. Esta jornada é preliminar e ainda precisa ser discutida com as
+        pessoas envolvidas.
+      </p>
+
+            <div class="service-planning">
+        <div class="service-planning-heading">
+          <span class="service-kicker">Parâmetros previstos</span>
+          <p>Referências iniciais para estruturar a operação, não atividades já iniciadas.</p>
+        </div>
+        <div class="service-measures">
+          <div>
+            <strong>3×</strong>
+            <span>treinos por semana</span>
+          </div>
+          <div>
+            <strong>≈ 1h30</strong>
+            <span>por treino</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-actors">
+        <h3>Quem precisa ser considerado</h3>
+        <ul>
+          <li>Jovens participantes</li>
+          <li>Famílias e responsáveis</li>
+          <li>Equipe a definir</li>
+          <li>Possíveis parceiros</li>
+        </ul>
+        <p>
+          A participação das famílias, a composição da equipe e o papel de cada parceiro ainda precisam ser definidos
+          com as pessoas envolvidas.
+        </p>
+      </div>
+
+
+      <!-- JOURNEY -->
+
+      <div class="journey">
+
+        <div class="journey-item">
+
+          <span class="journey-number">01</span>
+
+          <div class="journey-title">
+            Entrada
+          </div>
+
+          <div class="journey-description">
+            Acesso e critérios de participação.
+          </div>
+
+        </div>
+
+
+        <div class="journey-item">
+
+          <span class="journey-number">02</span>
+
+          <div class="journey-title">
+            Treinamento
+          </div>
+
+          <div class="journey-description">
+            Atividades esportivas regulares.
+          </div>
+
+        </div>
+
+
+        <div class="journey-item">
+
+          <span class="journey-number">03</span>
+
+          <div class="journey-title">
+            Acompanhamento
+          </div>
+
+          <div class="journey-description">
+            Acompanhamento da participação e evolução.
+          </div>
+
+        </div>
+
+
+        <div class="journey-item">
+
+          <span class="journey-number">04</span>
+
+          <div class="journey-title">
+            Desenvolvimento
+          </div>
+
+          <div class="journey-description">
+            Desenvolvimento esportivo ao longo do projeto.
+          </div>
+
+        </div>
+
+        <div class="journey-item">
+
+          <span class="journey-number">05</span>
+
+          <div class="journey-title">
+            Oportunidades
+          </div>
+
+          <div class="journey-description">
+            Possíveis conexões com parceiros.
+          </div>
+
+        </div>
+
+        <div class="journey-item">
+
+          <span class="journey-number">06</span>
+
+          <div class="journey-title">
+            Continuidade
+          </div>
+
+          <div class="journey-description">
+            Estrutura necessária para manter a iniciativa.
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- STRUCTURE -->
+
+      <div class="structure-list">
+
+        <div class="structure-row">
+
+          <span class="structure-index">01</span>
+
+          <span class="structure-name">
+            Participantes
+          </span>
+
+          <span class="structure-description">
+            Definição da entrada, critérios de participação, rotina e experiência dos jovens.
+          </span>
+
+        </div>
+
+
+        <div class="structure-row">
+
+          <span class="structure-index">02</span>
+
+          <span class="structure-name">
+            Operação
+          </span>
+
+          <span class="structure-description">
+            Organização de horários, grupos, espaço, equipe e funcionamento das atividades.
+          </span>
+
+        </div>
+
+        <div class="structure-row">
+
+          <span class="structure-index">03</span>
+
+          <span class="structure-name">
+            Recursos
+          </span>
+
+          <span class="structure-description">
+            Levantamento das necessidades relacionadas a materiais, uniformes, espaços e demais recursos.
+          </span>
+
+        </div>
+
+        <div class="structure-row">
+
+          <span class="structure-index">04</span>
+
+          <span class="structure-name">
+            Parceiros
+          </span>
+
+          <span class="structure-description">
+            Mapeamento de possíveis apoios de empresas, comércio local e instituições esportivas.
+          </span>
+
+        </div>
+
+
+        <div class="structure-row">
+
+          <span class="structure-index">05</span>
+
+          <span class="structure-name">
+            Sustentabilidade
+          </span>
+
+          <span class="structure-description">
+            Identificação das condições necessárias para a continuidade da iniciativa.
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PRÓXIMAS ETAPAS
+    ========================= -->
+
+    <section id="proximas" class="section-border reveal">
+
+      <div class="section-label">
+        05 / Próximas etapas
+      </div>
+
+      <h2 class="section-title">
+        O projeto ainda está em construção.
+      </h2>
+
+      <div class="next-grid">
+
+        <div class="next-column">
+
+          <h3>Já estruturado</h3>
+
+          <ul class="next-list">
+
+            <li>
+              Proposta inicial da iniciativa
+            </li>
+
+            <li>
+              Público e modalidade esportiva
+            </li>
+
+            <li>
+              Modelo inicial de funcionamento
+            </li>
+
+            <li>
+              Jornada preliminar do serviço
+            </li>
+
+            <li>
+              Necessidades de recursos e parcerias
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="next-column">
+
+          <h3>A validar</h3>
+
+          <ul class="next-list">
+
+            <li>
+              Critérios de entrada dos participantes
+            </li>
+
+            <li>
+              Modelo de acompanhamento
+            </li>
+
+            <li>
+              Estrutura da equipe
+            </li>
+
+            <li>
+              Local definitivo das atividades
+            </li>
+
+            <li>
+              Modelo de sustentabilidade
+            </li>
+
+            <li>
+              Indicadores de acompanhamento e impacto
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         APRENDIZADOS
+    ========================= -->
+
+    <section class="section-border reveal">
+
+      <div class="section-label">
+        06 / Aprendizados
+      </div>
+
+      <h2 class="section-title">
+        Principais aprendizados
+      </h2>
+
+      <div class="learning-list">
+
+        <div class="learning-item">
+
+          <span class="learning-number">
+            01
+          </span>
+
+          <p>
+            Uma iniciativa esportiva precisa ser pensada como serviço, considerando participantes, operação, recursos e
+            parceiros.
+          </p>
+
+        </div>
+
+
+        <div class="learning-item">
+
+          <span class="learning-number">
+            02
+          </span>
+
+          <p>
+            Estruturar o problema antes da solução ajuda a diferenciar o que já está definido do que ainda precisa ser
+            investigado.
+          </p>
+
+        </div>
+
+
+        <div class="learning-item">
+
+          <span class="learning-number">
+            03
+          </span>
+
+          <p>
+            Projetos reais exigem equilíbrio entre a experiência desejada e as condições necessárias para torná-la viável.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer class="sh-footer">
+    <div class="sh-footer-inner">
+      <div class="sh-footer-cta">
+        <p class="sh-footer-kicker" data-i18n="common.footer.kicker">Disponível para oportunidades e colaborações</p>
+        <div class="sh-footer-cta-row">
+          <div class="sh-footer-copy">
+            <h2 data-i18n="common.footer.headline">Boas ideias começam com uma conversa.</h2>
+          </div>
+          <a class="sh-footer-email" href="mailto:katheleenjds@gmail.com" aria-label="Enviar e-mail para Katheleen Jesus" data-i18n-attr="aria-label:common.footer.emailAria">
+<span data-i18n="common.footer.email">Enviar e-mail</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="sh-footer-bottom">
+        <a class="sh-footer-signature" href="../index.html#home" aria-label="Katheleen Jesus, início" data-i18n-attr="aria-label:common.nav.home">
+          <span class="sh-signature-mark" aria-hidden="true">KJ</span>
+          <span>
+            <span class="sh-signature-name">Katheleen Jesus</span>
+            <span class="sh-signature-role">UX Designer</span>
+          </span>
+        </a>
+        <nav class="sh-footer-socials" aria-label="Perfis profissionais" data-i18n-attr="aria-label:common.footer.socials">
+          <a href="https://linkedin.com/in/katheleenjesus/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/katheleenjs" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <p class="sh-copyright">© <time data-current-year datetime="2026">2026</time> Katheleen Jesus</p>
+        <button type="button" class="sh-top" data-sh-top aria-label="Voltar ao topo" data-i18n-attr="aria-label:common.footer.top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./src/i18n.js"></script>
+  <script src="./src/shared.js"></script>
+  <script>
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+    /* CURSOR GLOW (só com mouse e sem movimento reduzido) */
+    const glow = document.querySelector(".cursor-glow");
+
+    if (glow && finePointer && !reducedMotion) {
+      window.addEventListener("mousemove", (event) => {
+        glow.style.left = `${event.clientX}px`;
+        glow.style.top = `${event.clientY}px`;
+      });
+    } else if (glow) {
+      glow.style.display = "none";
+    }
+
+    /* REVEAL ON SCROLL */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => element.classList.add("visible"));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach((element) => observer.observe(element));
+    }
+
+  </script>
+  <script src="./src/effects.js" defer></script>
+<script>
+(function(){var bar=document.querySelector('[data-reading-progress]');if(!bar)return;var raf=0;function update(){raf=0;var d=document.documentElement,m=d.scrollHeight-d.clientHeight,p=m>0?Math.max(0,Math.min(1,window.scrollY/m)):0;bar.style.transform='scaleX('+p+')';}function schedule(){if(!raf)raf=requestAnimationFrame(update);}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();})();
+</script>
+</body>
+
+</html>

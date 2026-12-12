@@ -1,0 +1,65 @@
+
+/* KJ visual identity refresh — case studies */
+:root{
+  --kj-paper:#F5F0E7;--kj-ink:#202020;--kj-blue:#2949CE;--kj-pink:#E9A6B5;--kj-sand:#D9CBB5;
+  --color-accent:#2949CE;--color-accent-secondary:#E9A6B5;--color-accent-text:#2949CE;
+  --color-on-accent:#fff;--color-link:#2949CE;--color-focus:#2949CE;
+  --primary:#2949CE;--primary-light:#3E5DE0;--purple:#2949CE;--purpleLight:#E9A6B5;
+  --sh-accent:#2949CE;--sh-accent-text:#2949CE;--sh-accent-soft:rgba(41,73,206,.12);
+  --sh-bg:rgba(245,240,231,.94);--sh-bg-scrolled:rgba(245,240,231,.98);
+  --sh-text:#202020;--sh-muted:#45423D;--sh-border:rgba(32,32,32,.22);--sh-font:"DM Sans",system-ui,sans-serif;
+}
+html[data-theme="light"],body.light{
+  --color-background:#F5F0E7;--bg:#F5F0E7;--surface:#FFFDF8;--card:#FFFDF8;
+  --text:#202020;--text-secondary:#45423D;--primary:#2949CE;--primary-light:#1F3AA8;
+  --border:rgba(32,32,32,.2);--hover:#1F3AA8;--tag:#D9CBB5;--tag-text:#202020;
+  --color-accent-text:#2949CE;--color-link:#2949CE;
+}
+html[data-theme="dark"],body.dark{
+  --sh-bg:rgba(25,25,25,.94);--sh-bg-scrolled:rgba(25,25,25,.98);
+  --sh-text:#F5F0E7;--sh-muted:#D0C9BD;--sh-border:rgba(245,240,231,.22);--sh-accent-text:#A9BAFF;
+  --color-background:#191919;--bg:#191919;--surface:#252525;--card:#252525;
+  --text:#F5F0E7;--text-secondary:#D0C9BD;--primary:#2949CE;--primary-light:#E9A6B5;
+  --border:rgba(245,240,231,.2);--hover:#E9A6B5;--tag:#252525;--tag-text:#F5F0E7;
+  --color-accent-text:#A9BAFF;--color-link:#A9BAFF;--color-focus:#E9A6B5;
+}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,h4,.hero-title,.case-title,.section-title{font-family:"Syne",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;text-transform:uppercase}
+a{ text-underline-offset:.22em }
+::selection{background:#E9A6B5;color:#202020}
+body::before,.hero-glow,.circle,.dot,.glow,.ambient-glow{display:none!important}
+.sh-nav{border-radius:2px;border:1.5px solid var(--text);box-shadow:5px 5px 0 #2949CE}
+.sh-logo{gap:0}
+.sh-logo-mark{display:inline-grid;place-items:center;width:40px;height:40px;background:#202020;color:#F5F0E7;font:700 1.4rem "Syne",system-ui,sans-serif;letter-spacing:-.07em}
+.sh-logo-dot{display:none!important}
+.sh-menu a.active::after{background:#2949CE;border-radius:0;height:3px}
+.sh-lang button[aria-pressed="true"]{background:#2949CE;color:#fff;border-radius:2px}
+.sh-theme,.sh-menu-toggle{border-radius:2px}
+.sh-footer{background:#151515!important;color:#F5F0E7!important}
+.sh-footer a{color:#E9A6B5!important}
+.sh-footer .sh-logo img{display:none!important}
+.button-primary,.btn-primary,.primary-button{background:#2949CE!important;color:#fff!important;border-radius:2px!important}
+.case-hero,.hero{background:transparent}
+.case-hero h1,.hero h1{color:var(--text)}
+.tag,.eyebrow,.meta,.metadata{font-family:"JetBrains Mono",monospace}
+button,.button,.btn{border-radius:2px}
+img{border-radius:0}
+@media(max-width:760px){
+  .sh-nav{width:calc(100% - 24px);height:62px;padding-inline:12px}
+  .sh-menu a{font-size:2.1rem}
+}
+
+
+/* KJ typography and microinteraction alignment — case study pages. */
+:root {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-out-expo);
+  --motion-control: .28s var(--ease-out-expo);
+  --motion-card: .52s var(--ease-out-expo);
+}
+body, .sh-header, .sh-footer { font-family: var(--font-body) !important; }
+body :is(h1,h2,h3,h4,.hero-title,.case-title,.section-title) { font-family: var(--font-display) !important; }
+body :is(.tag,.eyebrow,.meta,.metadata,.project-meta,.case-label) { font-family: var(--font-mono) !important; letter-spacing: .04em; }

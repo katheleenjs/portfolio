@@ -1,0 +1,11 @@
+.case__head { padding-block: clamp(3rem, 7vw, 6rem) var(--sp-7); }
+.case__back { display: inline-flex; align-items: center; min-height: var(--target); margin-bottom: var(--sp-5); font-weight: 600; color: var(--accent-text); }
+.case__title { font-size: var(--fs-display); line-height: 0.92; letter-spacing: -0.03em; max-width: 12ch; }
+.case__lede { margin-top: var(--sp-5); font-size: var(--fs-lead); color: var(--text-2); max-width: 46ch; }
+.case__facts { display: grid; gap: var(--sp-4); margin-top: var(--sp-6); max-width: 46rem; }
+.case__sec { display: grid; gap: var(--sp-4); padding-block: var(--sp-7); border-top: 1px solid var(--line-control); }
+.case__sec h2 { font-size: var(--fs-h3); line-height: 1; }
+.case__sec .placeholder { min-height: 14rem; }
+.case__draft { border: 2px dashed var(--accent-text); padding: var(--sp-4); color: var(--text-2); font-size: var(--fs-small); max-width: var(--measure); }
+.case__grid { display: grid; gap: var(--sp-5); }
+@media (min-width: 820px) { .case__sec { grid-template-columns: 14rem 1fr; gap: var(--sp-7); } .case__grid { grid-template-columns: 1fr 1fr; } }

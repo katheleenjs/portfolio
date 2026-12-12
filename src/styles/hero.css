@@ -1,0 +1,4 @@
+/* Estrutura base da Home. Os detalhes editoriais ficam em hybrid.css. */
+.hero__title{margin:0}
+.hero__copy{min-width:0}
+.hero__actions{display:flex;flex-wrap:wrap;gap:.75rem}

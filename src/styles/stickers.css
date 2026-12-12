@@ -1,0 +1,109 @@
+/* Stickers decorativos do KJ: arraste apenas com mouse/trackpad preciso em desktop. */
+[data-sticker-stage] { position: relative; }
+.sticker-layer {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.draggable-sticker {
+  position: absolute;
+  display: block;
+  width: max-content;
+  max-width: min(calc(100vw - 2rem), 176px);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: grab;
+  transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0) rotate(var(--sticker-rotation, 0deg)) scale(var(--sticker-scale, 1));
+  transform-origin: center;
+  transition: transform .4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.draggable-sticker svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.sticker--principle { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; width: clamp(164px, 13vw, 180px); max-width: min(calc(100vw - 2rem), 225px); padding: .8rem; color: #202020; background: #F5F0E7; border: 1.5px solid #202020; box-shadow: 6px 6px 0 rgba(32,32,32,.8); }
+.sticker--principle,
+.sticker--principle > * { hyphens: none; word-break: normal; }
+.sticker--principle > * { min-width: 0; max-width: 100%; overflow-wrap: normal; }
+.sticker--principle strong { display: block; font: 800 clamp(.85rem, 1.05vw, .98rem)/1.12 var(--font-display); letter-spacing: -.02em; }
+.sticker--principle span { display: block; font: 500 clamp(.7rem, .75vw, .8rem)/1.4 var(--font-mono); }
+.sticker--principle-1 { top: 15%; left: 4.5%; }
+.sticker--principle-2 { top: 70%; left: 4%; }
+.sticker--principle-2 { width: clamp(210px, 16vw, 225px); }
+.sticker--principle-3 { top: 45%; right: 4.5%; }
+.sticker-reset {
+  position: absolute;
+  z-index: 15;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 36px;
+  padding: .4rem .7rem;
+  color: #202020;
+  background: rgba(245,240,231,.92);
+  border: 1px solid rgba(32,32,32,.42);
+  font: 500 .8rem/1.2 var(--font-mono);
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .22s var(--ease-out-expo), border-color .22s var(--ease-out-expo), transform .22s var(--ease-out-expo);
+}
+.sticker-reset > span:first-child { font-size: 1.1rem; }
+.sticker-reset svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+@media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sticker-layer { pointer-events: none; }
+  .draggable-sticker { pointer-events: auto; cursor: grab; }
+  .draggable-sticker:not(.is-dragging):hover {
+    transform: translate3d(var(--drag-x, 0px), calc(var(--drag-y, 0px) - 2px), 0) rotate(var(--sticker-rotation, 0deg)) scale(1.02);
+    box-shadow: 8px 8px 0 rgba(32,32,32,.82);
+  }
+  .draggable-sticker.is-dragging {
+    cursor: grabbing;
+    z-index: 30;
+    transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0) rotate(var(--sticker-rotation, 0deg)) scale(1.08);
+    box-shadow: 9px 9px 0 rgba(32,32,32,.86);
+    transition: box-shadow .15s ease;
+  }
+  .sticker-reset:hover,
+  .sticker-reset:focus-visible { background: #E9A6B5; border-color: #202020; transform: translateY(-2px); }
+  .sticker-reset:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .sticker-layer { overflow: hidden; }
+  .draggable-sticker { pointer-events: auto; touch-action: none; }
+  .sticker-reset { display: none; }
+  .sticker--principle { max-width: min(64vw, 225px); padding: .55rem; }
+  .sticker--principle strong { font-size: clamp(.72rem, 2.4vw, .78rem); }
+  .sticker--principle span { font-size: clamp(.68rem, 2.6vw, .75rem); }
+  .sticker--principle-1 { top: 8%; left: 2%; width: 180px; }
+  .sticker--principle-2 { top: 74%; left: 2%; width: min(64vw, 210px); }
+  .sticker--principle-3 { top: 42%; right: 2%; width: 180px; }
+}
+@media (max-width: 1240px), (pointer: coarse) {
+  .sticker-layer--hero {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "first third" "second second";
+    align-items: start;
+    gap: .7rem;
+    width: min(100%, 620px);
+    margin: 1.1rem auto 0;
+    overflow: visible;
+    pointer-events: auto;
+  }
+  .sticker-layer--hero .draggable-sticker { position: relative; inset: auto; width: 100%; max-width: 100%; }
+  .sticker-layer--hero .sticker--principle-1 { grid-area: first; }
+  .sticker-layer--hero .sticker--principle-2 { grid-area: second; justify-self: center; width: min(64vw, 210px); max-width: min(64vw, 210px); }
+  .sticker-layer--hero .sticker--principle-3 { grid-area: third; }
+  .sticker-reset { position: relative; right: auto; bottom: auto; justify-self: center; margin: .75rem auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draggable-sticker { transition: none !important; }
+  .sticker-reset { transition: none !important; }
+}

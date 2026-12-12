@@ -1,0 +1,23 @@
+{
+  "name": "kj-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfólio Hybrid Plus — Katheleen Jesus (UX/UI Designer em formação)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-i18n.mjs && node scripts/check-contrast.mjs && node scripts/check-assets.mjs",
+    "test": "npm run test:build && npm run test:e2e",
+    "test:build": "node tests/build-test.mjs",
+    "test:e2e": "python3 tests/e2e.py"
+  },
+  "dependencies": {
+    "animejs": "3.2.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "vite": "6.4.6"
+  }
+}

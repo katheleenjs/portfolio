@@ -1,0 +1,14 @@
+/* Faixas de identidade: sem animação, tipografia como protagonista */
+.strip { background: var(--kj-cobalt); color: #fff; padding-block: clamp(4.5rem, 9vw, 8rem); }
+.strip .tag { color: #fff; opacity: .8; }
+.strip__quote { max-width: 23ch; margin-top: var(--sp-5); font: 800 clamp(2rem, 4.5vw, 4rem)/1.04 var(--font-display); letter-spacing: -.035em; }
+.strip__quote em { color: var(--kj-pink); font-style: normal; text-shadow: 3px 3px 0 var(--kj-ink); }
+.strip__lede { max-width: 62ch; margin-top: var(--sp-5); color: rgba(255,255,255,.92); font-size: clamp(1rem, 1vw + .7rem, 1.15rem); line-height: 1.65; }
+
+.framework { background: var(--kj-ink); color: var(--kj-paper); padding-block: clamp(4rem, 8vw, 7rem); }
+html[data-theme="dark"] .framework { background: var(--surface); }
+.framework .tag { color: #B2AFA8; }
+.framework__list { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); margin-top: var(--sp-5); }
+.framework__list li { font-family: var(--font-serif); font-size: var(--fs-display); line-height: 1; letter-spacing: -0.03em; }
+.framework__list li:nth-child(even) { font-style: italic; color: var(--kj-cobalt); }
+.framework__note { margin-top: var(--sp-6); max-width: 46ch; color: #B2AFA8; font-size: var(--fs-small); }

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fake Fraud: estudo de caso | Katheleen Jesus</title>
+  <meta name="description" content="Estudo de caso do Fake Fraud: projeto de UX/UI sobre desinformação, com pesquisa, arquitetura da informação, fluxos e decisões de design.">
+  <link rel="canonical" href="https://katheleenjs.github.io/kj-portfolio/casos/fake-fraud.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Katheleen Jesus">
+  <meta property="og:url" content="https://katheleenjs.github.io/kj-portfolio/casos/fake-fraud.html">
+  <meta property="og:title" content="Fake Fraud: estudo de caso | Katheleen Jesus">
+  <meta property="og:description" content="Estudo de caso do Fake Fraud: projeto de UX/UI sobre desinformação, com pesquisa, arquitetura da informação, fluxos e decisões de design.">
+  <meta property="og:image" content="https://katheleenjs.github.io/kj-portfolio/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F5F0E7">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/fake-fraud.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/kj-brand.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var light = saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.setAttribute("data-theme", light ? "light" : "dark");
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/micro-interactions.css">
+</head>
+
+<body>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <!-- HEADER -->
+  <a class="sh-skip" href="#main" data-i18n="common.skip">Pular para o conteúdo</a>
+
+  <header class="sh-header">
+    <nav class="sh-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:common.nav.main">
+
+      <a class="sh-logo" href="../index.html#home" aria-label="Katheleen Jesus, início" data-i18n-attr="aria-label:common.nav.home">
+        <img class="sh-logo-light" src="assets/images/LogoBlack.png" alt="" width="40" height="40">
+        <img class="sh-logo-dark" src="assets/images/LogoWhite.png" alt="" width="40" height="40">
+      </a>
+
+      <ul class="sh-menu" id="sh-menu">
+        <li><a href="#contexto">Contexto</a></li>
+        <li><a href="#pesquisa">Pesquisa</a></li>
+        <li><a href="#mudanca">Decisão</a></li>
+        <li><a href="#arquitetura">Arquitetura</a></li>
+        <li><a href="#solucao">Solução</a></li>
+        <li><a href="#atuacao">Minha atuação</a></li>
+      </ul>
+
+      <div class="sh-actions">
+        <div class="sh-lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.group" data-i18n-skip>
+          <button type="button" data-lang="pt" aria-pressed="true" lang="pt" aria-label="Português">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+        </div>
+        <button type="button" class="sh-theme" data-sh-theme aria-label="Ativar modo claro" data-i18n-attr="aria-label:common.theme.toLight" aria-pressed="false">
+          <svg class="sh-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="sh-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+        <button type="button" class="sh-menu-toggle" data-sh-menu-toggle aria-label="Abrir menu" data-i18n-attr="aria-label:common.menu.open" aria-expanded="false"
+          aria-controls="sh-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">Case Study · Product Design</span>
+    <h1>Fake Fraud</h1>
+    <p class="hero-description">
+      Um produto conceitual pensado para ajudar pessoas a entender, avaliar e decidir com mais clareza diante de
+      conteúdos potencialmente enganosos compartilhados na internet.
+    </p>
+    <dl class="project-meta">
+      <div class="meta-item">
+        <dt>Minha atuação</dt>
+        <dd>Product Designer</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- CAPA -->
+  <figure class="project-cover">
+    <img width="1555" height="745" src="./assets/images/fakefraud.webp" alt="Interface principal do projeto Fake Fraud">
+  </figure>
+
+  <main id="main" tabindex="-1">
+<section class="case-tldr" aria-labelledby="case-tldr-title">
+      <h2 id="case-tldr-title" data-i18n="case.tldr.title">Resumo para recrutadores</h2>
+      <dl>
+        <div><dt data-i18n="case.tldr.problem">Problema / contexto</dt><dd data-i18n="case.tldr.ff.problem"></dd></div>
+        <div><dt data-i18n="case.tldr.role">Meu papel</dt><dd data-i18n="case.tldr.ff.role"></dd></div>
+        <div><dt data-i18n="case.tldr.tools">Ferramentas</dt><dd data-i18n="case.tldr.ff.tools"></dd></div>
+        <div><dt data-i18n="case.tldr.learning">Impacto / aprendizado</dt><dd data-i18n="case.tldr.ff.learning"></dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 — CONTEXTO (inclui o antigo "Problema") -->
+    <section class="case-section" id="contexto">
+      <div class="section-heading">
+        <span class="section-number">01 / CONTEXTO</span>
+        <h2>O problema começa antes do clique.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>
+          A desinformação circula diariamente pelas redes sociais e por aplicativos de mensagens, dificultando a
+          distinção entre conteúdo confiável e conteúdo enganoso.
+        </p>
+        <p>
+          O Fake Fraud nasceu a partir da ideia de criar uma solução que ajudasse pessoas a identificar e avaliar conteúdos suspeitos antes de compartilhá-los. O projeto começou com uma proposta mais específica, alertar o usuário sobre uma informação duvidosa, e evoluiu para explorar uma experiência mais ampla de investigação, avaliação, denúncia e contexto.
+        </p>
+        <p>
+          A questão central era entender como o usuário percebe uma informação, em que momento ele decide confiar ou
+          duvidar e quais ações ele precisa para tomar uma decisão mais consciente.
+        </p>
+
+        <div class="highlight">
+          <span class="highlight-label">Pergunta norteadora</span>
+          <p>
+            Como ajudar as pessoas a avaliar uma informação antes de compartilhá-la sem tornar o processo mais
+            complexo do que o próprio problema?
+          </p>
+        </div>
+
+        <h3 class="sub-title">Não era apenas identificar uma fake news.</h3>
+
+        <p>
+          A pesquisa mostrou que muitos participantes tinham dificuldade para verificar se uma informação era confiável
+          antes de compartilhá-la. Esse comportamento pode ampliar a disseminação de conteúdos enganosos e tornar o
+          problema mais difícil de controlar.
+        </p>
+        <p>
+          O desafio não era apenas dizer se algo era verdadeiro ou falso. Era entender como a pessoa chegava até a
+          informação, como interpretava sinais de confiança e qual ação faria antes de reproduzir o conteúdo.
+        </p>
+
+        <div class="highlight">
+          <span class="highlight-label">Desafio de produto</span>
+          <p>
+            Tornar a identificação e a denúncia de conteúdos suspeitos mais claras e acessíveis, oferecendo contexto
+            para que o usuário pudesse tomar uma decisão.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — PESQUISA (inclui os antigos "Insights") -->
+    <section class="case-section" id="pesquisa">
+      <div class="section-heading">
+        <span class="section-number">02 / PESQUISA</span>
+        <h2>Antes da solução, fomos entender o comportamento.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>
+          Para compreender como as pessoas consomem, verificam e compartilham informações na internet, realizei uma
+          pesquisa online com 12 participantes entre 25 e 65 anos.
+        </p>
+
+        <div class="research-grid">
+          <article class="research-card"><strong>12</strong><span>participantes</span></article>
+          <article class="research-card"><strong>25 a 65</strong><span>faixa etária</span></article>
+          <article class="research-card"><strong>67%</strong><span>disseram compartilhar conteúdos sem verificar previamente</span></article>
+          <article class="research-card"><strong>Online</strong><span>formato da pesquisa</span></article>
+        </div>
+
+        <p>WhatsApp, Instagram, Facebook e YouTube apareceram entre os canais mencionados pelos participantes.</p>
+        <p>
+          A pesquisa também mostrou que, quando tinham dúvidas, muitos participantes recorriam a buscadores ou fontes
+          consideradas confiáveis para tentar verificar uma informação.
+        </p>
+
+        <div class="quotes">
+          <blockquote class="quote">
+            <p>“Não sei como verificar se é verdade.”</p>
+            <cite>Resposta de participante</cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Algumas notícias parecem verdadeiras.”</p>
+            <cite>Resposta de participante</cite>
+          </blockquote>
+        </div>
+
+        <aside class="limitation">
+          <strong>Nota sobre os dados</strong>
+          <p>
+            A pesquisa foi online e teve 12 participantes. Os 67% correspondem a 8 pessoas, uma amostra pequena e não
+            representativa. Os números ajudaram a levantar hipóteses sobre o comportamento antes do compartilhamento,
+            mas não permitem generalizar. Por isso, as decisões iniciais do produto ainda precisariam ser validadas em
+            uma pesquisa maior.
+          </p>
+        </aside>
+
+        <h3 class="sub-title">O problema era maior do que classificar uma notícia.</h3>
+
+        <p>
+          A pesquisa ajudou a mudar nossa percepção inicial sobre o problema. O desafio não estava apenas em
+          identificar uma possível fake news, mas também no comportamento que acontece antes do compartilhamento.
+        </p>
+
+        <div class="insights">
+          <article class="insight">
+            <h3>O problema vai além da identificação</h3>
+            <p>Era necessário considerar o comportamento do usuário antes de ele acreditar ou compartilhar uma informação.</p>
+          </article>
+          <article class="insight">
+            <h3>A verificação exige esforço</h3>
+            <p>Muitos participantes dependiam de pesquisas manuais em buscadores e fontes externas.</p>
+          </article>
+          <article class="insight">
+            <h3>Confiança precisa de contexto</h3>
+            <p>Uma informação visual poderia ajudar na interpretação, mas não deveria substituir a análise do usuário.</p>
+          </article>
+        </div>
+
+        <p>
+          A partir desses relatos, explorei a proposta de reunir o conteúdo, informações de contexto e possíveis ações
+          em um mesmo fluxo. O índice de confiança e a participação da comunidade foram tratados como hipóteses de
+          apoio à análise, não como substitutos para a avaliação da pessoa.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 — DECISÃO -->
+    <section class="case-section" id="mudanca">
+      <div class="section-heading">
+        <span class="section-number">03 / DECISÃO</span>
+        <h2>Mudamos o foco da pessoa para o conteúdo.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>A ideia inicial estava muito relacionada a alertar o usuário sobre conteúdos acessados por pessoas da sua rede.</p>
+        <p>
+          Durante a evolução do projeto, percebemos uma questão importante: mostrar diretamente que determinado contato havia acessado ou interagido com um conteúdo poderia expor seu comportamento.
+        </p>
+
+        <div class="decision">
+          <h3>Uma direção importante</h3>
+          <p>Precisávamos equilibrar a utilidade dos alertas com a privacidade das pessoas envolvidas.</p>
+
+          <div class="comparison">
+            <div class="comparison-box">
+              <small>Ideia inicial</small>
+              <strong>Observar e alertar sobre o comportamento da rede.</strong>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="comparison-box">
+              <small>Nova direção</small>
+              <strong>Ajudar o usuário a entender e avaliar o conteúdo.</strong>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          Essa mudança fez com que o foco da experiência passasse a ser o conteúdo e sua confiabilidade, em vez de expor individualmente o comportamento de outras pessoas.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04 — ARQUITETURA -->
+    <section class="case-section" id="arquitetura">
+      <div class="section-heading">
+        <span class="section-number">04 / ARQUITETURA</span>
+        <h2>Primeiro definimos o caminho. Depois desenhamos as telas.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>
+          Comecei pelo fluxo e pela estrutura das telas. Antes de trabalhar na interface visual, precisávamos entender como o usuário passaria pelo produto e quais ações seriam mais importantes.
+        </p>
+
+        <div class="highlight">
+          <span class="highlight-label">Lógica principal</span>
+          <p>Entender a informação → Verificar → Tomar uma ação</p>
+        </div>
+
+        <div class="flow interactive-flow">
+          <article class="flow-step active" data-flow="1" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">01</span>
+            <div><h3>Encontrar um conteúdo suspeito</h3><p>O usuário entra em contato com uma informação que deseja analisar.</p></div>
+          </article>
+          <article class="flow-step" data-flow="2" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">02</span>
+            <div><h3>Compartilhar com o Fake Fraud</h3><p>O conteúdo é enviado para ser analisado dentro da experiência.</p></div>
+          </article>
+          <article class="flow-step" data-flow="3" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">03</span>
+            <div><h3>Consultar o conteúdo</h3><p>O usuário acessa a informação dentro da plataforma.</p></div>
+          </article>
+          <article class="flow-step" data-flow="4" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">04</span>
+            <div><h3>Entender o nível de confiança</h3><p>O usuário consulta as informações disponíveis e o índice de confiança conceitual.</p></div>
+          </article>
+          <article class="flow-step" data-flow="5" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">05</span>
+            <div><h3>Consultar detalhes e comunidade</h3><p>Mais informações e percepções de outros usuários ajudam na avaliação.</p></div>
+          </article>
+          <article class="flow-step" data-flow="6" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">06</span>
+            <div><h3>Tomar uma decisão</h3><p>Com mais contexto, o usuário avalia a informação.</p></div>
+          </article>
+          <article class="flow-step" data-flow="7" role="button" tabindex="0" aria-pressed="false">
+            <span class="flow-number">07</span>
+            <div><h3>Denunciar</h3><p>Caso considere necessário, o usuário pode denunciar o conteúdo.</p></div>
+          </article>
+
+          <div class="flow-description" aria-live="polite">
+            <span class="flow-description-number">01</span>
+            <div>
+              <h3>Encontrar um conteúdo suspeito</h3>
+              <p>O usuário entra em contato com uma informação que deseja analisar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — SOLUÇÃO (inclui a antiga "Interface") -->
+    <section class="case-section" id="solucao">
+      <div class="section-heading">
+        <span class="section-number">05 / SOLUÇÃO</span>
+        <h2>Um MVP conceitual para organizar essa experiência.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>O resultado foi um MVP conceitual estruturado no Figma, contemplando os principais caminhos da experiência.</p>
+
+        <ul class="feature-list">
+          <li><strong>Home:</strong> entrada para os principais conteúdos e informações.</li>
+          <li><strong>Compartilhar:</strong> envio de um conteúdo para análise.</li>
+          <li><strong>Detalhes:</strong> informações sobre o conteúdo analisado.</li>
+          <li><strong>Comunidade:</strong> participação dos usuários na avaliação dos conteúdos.</li>
+          <li><strong>Denúncia:</strong> envio e confirmação de uma denúncia.</li>
+          <li><strong>Alerta:</strong> notificações relacionadas a conteúdos suspeitos.</li>
+          <li><strong>Minha Rede:</strong> exploração conceitual relacionada à proposta inicial.</li>
+        </ul>
+
+        <p>O protótipo possuía interações no Figma para demonstrar os principais fluxos de navegação e a relação entre as telas.</p>
+
+        <h3 class="sub-title">A interface veio depois da lógica.</h3>
+
+        <p>Depois de estruturar os fluxos e a organização das telas, levei essas decisões para o Figma e trabalhei a interface visual.</p>
+        <p>
+          A organização foi construída principalmente a partir das necessidades do produto e dos fluxos definidos. Também utilizamos referências de produtos digitais para observar padrões de navegação e organização de informação.
+        </p>
+        <p>
+          Não seguimos um Design System específico. Os componentes e elementos visuais foram construídos no Figma conforme as necessidades do projeto.
+        </p>
+
+        <div class="screens">
+          <figure class="screen-card">
+            <img width="290" height="600" src="assets/images/fake-fraud-home.webp" alt="Tela inicial do Fake Fraud" loading="lazy">
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img width="289" height="599" src="assets/images/fake-fraud-share.webp" alt="Tela de compartilhamento do Fake Fraud" loading="lazy">
+            <figcaption>Compartilhar</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img width="280" height="599" src="assets/images/fake-fraud-details.webp" alt="Tela de detalhes de um conteúdo" loading="lazy">
+            <figcaption>Detalhes</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img width="283" height="596" src="assets/images/fake-fraud-community.webp" alt="Tela da comunidade do Fake Fraud" loading="lazy">
+            <figcaption>Comunidade</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img width="284" height="596" src="assets/images/fake-fraud-report.webp" alt="Tela de denúncia do Fake Fraud" loading="lazy">
+            <figcaption>Denúncia</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img width="283" height="596" src="assets/images/fake-fraud-alert.webp" alt="Tela de alerta do Fake Fraud" loading="lazy">
+            <figcaption>Alerta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — HIPÓTESE (inclui o antigo "Design visual") -->
+    <section class="case-section" id="confianca">
+      <div class="section-heading">
+        <span class="section-number">06 / HIPÓTESE</span>
+        <h2>Como representar confiança sem fingir precisão?</h2>
+      </div>
+
+      <div class="section-content">
+        <p>O índice de confiança foi explorado como uma forma visual de apresentar rapidamente a percepção sobre determinado conteúdo.</p>
+        <p>A proposta era permitir que o usuário entendesse rapidamente se deveria confiar, investigar melhor ou denunciar uma informação.</p>
+
+        <aside class="limitation">
+          <strong>O que ainda não foi validado</strong>
+          <p>
+            A porcentagem fazia parte do conceito do MVP e não era sustentada por um algoritmo validado ou por uma combinação real de fontes externas, denúncias e dados estatísticos.
+          </p>
+        </aside>
+
+        <p>
+          Em uma evolução do produto, esse mecanismo precisaria ser sustentado por critérios claros, fontes confiáveis e uma explicação transparente sobre como o índice seria calculado.
+        </p>
+
+        <h3 class="sub-title">Atenção sem antecipar o julgamento.</h3>
+
+        <p>O vermelho foi escolhido por sua associação visual com atenção, alerta, risco e denúncia, elementos relacionados ao contexto do produto.</p>
+        <p>
+          Porém, ao revisar essa decisão, percebi que a cor também poderia fazer o usuário associar automaticamente o vermelho à ideia de “falso” antes de analisar as informações.
+        </p>
+        <p>
+          Em uma próxima iteração, eu validei melhor esse uso, considerando acessibilidade e evitando que a cor fosse o único elemento responsável por comunicar diferentes níveis de confiança.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07 — MINHA ATUAÇÃO -->
+    <section class="case-section" id="atuacao">
+      <div class="section-heading">
+        <span class="section-number">07 / MINHA ATUAÇÃO</span>
+        <h2>Onde eu atuei no projeto.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>
+          Minha atuação incluiu a pesquisa com usuários, a análise dos resultados e a tradução dos aprendizados em fluxos, estrutura de telas e protótipos no Figma. As decisões foram discutidas com o idealizador do produto, portanto não atribuo todas as escolhas apenas à pesquisa ou a mim.
+        </p>
+
+        <ul class="feature-list feature-list--compact">
+          <li>Pesquisa com usuários e análise dos resultados</li>
+          <li>Estruturação e organização dos fluxos</li>
+          <li>Arquitetura das principais telas</li>
+          <li>Wireframes e prototipação</li>
+          <li>UI Design no Figma</li>
+          <li>Organização das informações</li>
+          <li>Definição de componentes e elementos visuais</li>
+          <li>Discussão e tomada de decisões em equipe</li>
+        </ul>
+
+        <p>
+          As diferentes ideias eram discutidas em reuniões e organizadas no Trello, buscando conciliar as propostas da equipe e chegar a um consenso.
+        </p>
+      </div>
+    </section>
+
+    <!-- 08 — RESULTADO (inclui os antigos "Aprendizados") -->
+    <section class="case-section" id="resultado">
+      <div class="section-heading">
+        <span class="section-number">08 / RESULTADO</span>
+        <h2>Transformando um problema amplo em uma experiência concreta.</h2>
+      </div>
+
+      <div class="section-content">
+        <p>
+          O projeto resultou em um MVP conceitual que estruturou os principais fluxos de acesso, compartilhamento, avaliação, consulta de detalhes, denúncia, alertas e participação da comunidade.
+        </p>
+        <p>
+          Mais do que definir uma solução visual para o problema da desinformação, o projeto ajudou a transformar um problema amplo em funcionalidades e fluxos mais concretos.
+        </p>
+
+        <aside class="limitation">
+          <strong>Próxima etapa</strong>
+          <p>
+            O protótipo ainda não passou por uma rodada estruturada de testes de usabilidade. Por isso, conceitos como índice de confiança, denúncia e avaliação da comunidade ainda precisariam ser validados com usuários.
+          </p>
+        </aside>
+
+        <h3 class="sub-title">O que mudou na minha forma de pensar UX.</h3>
+
+        <p>
+          No começo, eu enxergava UX principalmente como a parte visual da solução. Esse projeto me mostrou que a parte mais importante está antes da tela: compreender o problema, investigar o comportamento das pessoas, questionar a hipótese inicial e tomar decisões que ajudem a criar valor real para o usuário.
+        </p>
+
+        <div class="learning-grid">
+          <article class="learning-card">
+            <h3>Entender antes de solucionar</h3>
+            <p>Aprendi a importância de investigar o problema antes de expandir a solução e adicionar funcionalidades.</p>
+          </article>
+          <article class="learning-card">
+            <h3>Questionar a ideia inicial</h3>
+            <p>A solução inicial não precisa ser a solução final. A pesquisa pode revelar que o problema precisa ser interpretado de outra maneira.</p>
+          </article>
+          <article class="learning-card">
+            <h3>Pensar nas consequências</h3>
+            <p>Questões como privacidade, acessibilidade e transparência também fazem parte das decisões de produto.</p>
+          </article>
+          <article class="learning-card">
+            <h3>Trabalhar em equipe</h3>
+            <p>O projeto também me ensinou a discutir ideias diferentes, negociar decisões e construir soluções em conjunto.</p>
+          </article>
+        </div>
+
+        <div class="highlight">
+          <span class="highlight-label">Minha principal reflexão</span>
+          <p>
+            UX não é apenas organizar telas. É entender o problema, investigar o comportamento do usuário e transformar descobertas em decisões de produto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sh-footer">
+    <div class="sh-footer-inner">
+      <div class="sh-footer-cta">
+        <p class="sh-footer-kicker" data-i18n="common.footer.kicker">Disponível para oportunidades e colaborações</p>
+        <div class="sh-footer-cta-row">
+          <div class="sh-footer-copy">
+            <h2 data-i18n="common.footer.headline">Boas ideias começam com uma conversa.</h2>
+          </div>
+          <a class="sh-footer-email" href="mailto:katheleenjds@gmail.com" aria-label="Enviar e-mail para Katheleen Jesus" data-i18n-attr="aria-label:common.footer.emailAria">
+<span data-i18n="common.footer.email">Enviar e-mail</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="sh-footer-bottom">
+        <a class="sh-footer-signature" href="../index.html#home" aria-label="Katheleen Jesus, início" data-i18n-attr="aria-label:common.nav.home">
+          <span class="sh-signature-mark" aria-hidden="true">KJ</span>
+          <span>
+            <span class="sh-signature-name">Katheleen Jesus</span>
+            <span class="sh-signature-role">UX Designer</span>
+          </span>
+        </a>
+        <nav class="sh-footer-socials" aria-label="Perfis profissionais" data-i18n-attr="aria-label:common.footer.socials">
+          <a href="https://linkedin.com/in/katheleenjesus/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/katheleenjs" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <p class="sh-copyright">© <time data-current-year datetime="2026">2026</time> Katheleen Jesus</p>
+        <button type="button" class="sh-top" data-sh-top aria-label="Voltar ao topo" data-i18n-attr="aria-label:common.footer.top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./src/i18n.js"></script>
+  <script src="./src/shared.js"></script>
+  <script src="./src/fake-fraud.js"></script>
+  <script src="./src/effects.js" defer></script>
+  <script>
+    /* acessibilidade do fluxo: teclado (Enter/Espaço) e aria-pressed */
+    document.querySelectorAll(".flow-step").forEach(function (step, _, all) {
+      step.addEventListener("click", function () {
+        all.forEach(function (s) { s.setAttribute("aria-pressed", String(s === step)); });
+      });
+      step.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); step.click(); }
+      });
+    });
+  </script>
+<script>
+(function(){var bar=document.querySelector('[data-reading-progress]');if(!bar)return;var raf=0;function update(){raf=0;var d=document.documentElement,m=d.scrollHeight-d.clientHeight,p=m>0?Math.max(0,Math.min(1,window.scrollY/m)):0;bar.style.transform='scaleX('+p+')';}function schedule(){if(!raf)raf=requestAnimationFrame(update);}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();})();
+</script>
+</body>
+
+</html>

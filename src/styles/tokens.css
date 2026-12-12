@@ -1,0 +1,60 @@
+/* KJ Hybrid Plus — tokens de identidade. Cobalto, rosa, creme, preto e areia. */
+:root{
+  --kj-paper:#F5F0E7;
+  --kj-ink:#202020;
+  --kj-cobalt:#2949CE;
+  --kj-cobalt-deep:#1F3AA8;
+  --kj-cobalt-text:#2949CE;
+  --kj-sand:#D9CBB5;
+  --kj-pink:#E9A6B5;
+
+  --font-display:"Syne", system-ui, sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --font-hand:"Caveat", cursive;
+  --font-serif:var(--font-display);
+  --font-sans:var(--font-body);
+
+  --fs-label:.8125rem;
+  --fs-caption:.8125rem;
+  --fs-nav:clamp(.875rem,.82rem + .2vw,1rem);
+  --fs-small:clamp(.95rem, 1.05vw, 1.05rem);
+  --fs-body:clamp(.95rem, 1.05vw, 1.05rem);
+  --fs-lead:clamp(1.2rem,1.05rem + .7vw,1.5rem);
+  --fs-h3:clamp(1.25rem, 2vw, 1.6rem);
+  --fs-h2:clamp(1.65rem, 3vw, 2.35rem);
+  --fs-display:clamp(2.1rem, 4.2vw, 3.25rem);
+
+  --sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;
+  --sp-6:2rem;--sp-7:3rem;--sp-8:4.5rem;--sp-9:7rem;
+  --section:clamp(5rem,9vw,9rem);
+  --gutter:clamp(1.25rem,4vw,3rem);
+  --wrap:1320px;--measure:64ch;--target:48px;--header-h:78px;
+  --radius-sm:2px;--radius-md:4px;--radius-pill:999px;
+  --ease-out-expo:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease:var(--ease-out-expo);
+  --motion-fast:.22s var(--ease-out-expo);
+  --motion-slow:.52s var(--ease-out-expo);
+}
+
+:root,html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F5F0E7;--surface:#FFFDF8;--sunken:#E8E0D2;
+  --text:#202020;--text-2:#45423D;--text-3:#625D55;
+  --line:rgba(32,32,32,.20);--line-control:#625D55;
+  --accent:#2949CE;--accent-hover:#1F3AA8;--accent-text:#2949CE;--on-accent:#FFFFFF;--focus:#2949CE;
+  --header-bg:rgba(245,240,231,.94);--shadow:rgba(32,32,32,.17);
+  --ok:#17653A;--err:#A82922;
+  --logo-on-light:inline-block;--logo-on-dark:none;
+}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#191919;--surface:#252525;--sunken:#121212;
+  --text:#F5F0E7;--text-2:#D0C9BD;--text-3:#B8B0A5;
+  --line:rgba(245,240,231,.20);--line-control:#A69D91;
+  --accent:#2949CE;--accent-hover:#3E5DE0;--accent-text:#A9BAFF;--on-accent:#FFFFFF;--focus:#E9A6B5;
+  --header-bg:rgba(25,25,25,.94);--shadow:rgba(0,0,0,.42);
+  --ok:#8AD7A4;--err:#FF9A94;
+  --logo-on-light:none;--logo-on-dark:inline-block;
+}

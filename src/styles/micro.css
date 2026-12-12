@@ -1,0 +1,300 @@
+/*
+ * KJ — sistema global de microinterações
+ * Hierarquia: controles respondem rápido; cards e imagens têm movimento mais lento.
+ * Todos os efeitos que dependem de cursor ficam dentro de @media (hover: hover).
+ */
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-out-expo);
+  --motion-link: 0.42s var(--ease-out-expo);
+  --motion-control: 0.38s var(--ease-out-expo);
+  --motion-card: 0.52s var(--ease-out-expo);
+  --motion-image: 0.5s var(--ease-out-expo);
+}
+
+/* Tipografia global: títulos, leitura e metadados. */
+body { font-family: var(--font-body); }
+h1, h2, h3, h4,
+.desktop-welcome h1,
+.project-window__copy h2,
+.placeholder strong { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; }
+.tag,
+.desktop-kicker,
+.desktop-section-label,
+.desktop-app-count,
+.desktop-app__category,
+.desktop-footnote,
+.project-window__filename,
+.project-window__eyebrow,
+.project-window__facts dt,
+.code__bar,
+.code__cap {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 0.8rem + 0.08vw, 0.875rem);
+  letter-spacing: 0.04em;
+}
+
+/* Navegação: sublinhado fino que cresce da esquerda para a direita. */
+.nav a,
+.footer__nav a {
+  position: relative;
+  transition: color var(--motion-link), opacity var(--motion-link);
+}
+.nav a::after,
+.footer__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.42rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-link);
+}
+.nav a[aria-current]::after,
+.footer__nav a[aria-current]::after { transform: scaleX(1); }
+
+/* Controles e CTAs: resposta curta, elevação mínima e movimento do ícone. */
+.btn,
+.project__cta,
+.hero-work,
+.project-window__link,
+.desktop-dock a,
+.desktop-app,
+.desktop-app__icon,
+.icon-btn,
+.lang button,
+.projects__filters button,
+.project-window__close,
+.contact__row a,
+.footer__bottom a {
+  transition:
+    color var(--motion-control),
+    background-color var(--motion-control),
+    border-color var(--motion-control),
+    box-shadow var(--motion-control),
+    transform var(--motion-control),
+    opacity var(--motion-control);
+}
+.btn,
+.project-window__link { border-color: var(--line-control); }
+.btn svg,
+.btn .btn__icon,
+.project__cta > span[aria-hidden="true"],
+.project-window__link > span[aria-hidden="true"],
+.desktop-dock svg,
+.contact__row svg,
+.footer__bottom svg {
+  display: inline-block;
+  transition: transform var(--motion-link), color var(--motion-link);
+}
+
+/* Cards de projetos: elevação discreta, borda e imagem com zoom contido. */
+.project {
+  transition: transform var(--motion-card), border-color var(--motion-card), opacity var(--motion-card);
+  border-bottom-color: var(--line);
+}
+.project__figure {
+  overflow: hidden;
+  border-color: var(--line-control);
+  transition: border-color var(--motion-card), box-shadow var(--motion-card);
+}
+.project__figure img,
+.project__figure video,
+.hero-work__image img {
+  transform: scale(1);
+  transition: transform var(--motion-image);
+  will-change: transform;
+}
+.project__cta { transition: color var(--motion-control), opacity var(--motion-control); }
+.project__cta { text-decoration-thickness: 1.5px; }
+
+/* Aplicativos do desktop pessoal: ícone responde sem rotação ou salto exagerado. */
+.desktop-app {
+  border-color: transparent;
+  border-radius: 2px;
+  transition:
+    transform var(--motion-card),
+    background-color var(--motion-card),
+    border-color var(--motion-card),
+    box-shadow var(--motion-card);
+}
+.desktop-app__icon {
+  border-radius: 2px;
+  transition: transform var(--motion-card), box-shadow var(--motion-card), border-color var(--motion-card);
+}
+.desktop-dock a { border-bottom: 1.5px solid transparent; }
+.dock-icon { transition: transform var(--motion-control), background-color var(--motion-control), color var(--motion-control); }
+
+/* Tags e listas de ferramentas: apenas cor de fundo/borda, sem deslocamento. */
+.project__meta > span,
+.project__facts dt,
+.skills li,
+.project-window__eyebrow span,
+.desktop-app__category {
+  transition: color var(--motion-link), background-color var(--motion-link), border-color var(--motion-link);
+}
+.skills li { border-bottom-color: var(--line); }
+.projects__filters button { border-radius: 2px; }
+
+/* Links sociais, contato e rodapé. */
+.contact__row a,
+.footer__nav a,
+.footer__bottom a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+}
+.footer__nav a { min-height: var(--target); }
+
+/* Focus por teclado recebe os mesmos sinais visuais do hover. */
+.nav a:focus-visible,
+.footer__nav a:focus-visible { color: var(--accent-text); opacity: 1; }
+.nav a:focus-visible::after,
+.footer__nav a:focus-visible::after { transform: scaleX(1); }
+.btn:focus-visible,
+.project__cta:focus-visible,
+.project-window__link:focus-visible,
+.desktop-app:focus-visible,
+.desktop-dock a:focus-visible,
+.projects__filters button:focus-visible,
+.contact__row a:focus-visible,
+.footer__nav a:focus-visible,
+.footer__bottom a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.btn:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+.btn--solid:focus-visible { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn--outline:focus-visible { background: var(--text); color: var(--bg); }
+.project:focus-within { border-bottom-color: var(--accent); }
+.project:focus-within .project__figure { border-color: var(--accent); box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 24%, transparent); }
+.project:focus-within .project__figure img,
+.project:focus-within .project__figure video,
+.hero-work:focus-visible .hero-work__image img { transform: scale(1.03); }
+.desktop-app:focus-visible { transform: translateY(-4px); background: rgba(255,253,248,.76); border-color: var(--accent); }
+.desktop-app:focus-visible .desktop-app__icon { transform: translateY(-1px); border-color: var(--accent); }
+.desktop-dock a:focus-visible { background: rgba(245,240,231,.14); border-bottom-color: var(--kj-pink); }
+.desktop-dock a:focus-visible .dock-icon { transform: translateY(-2px); }
+.project-window__link:focus-visible { transform: translateY(-2px); background: var(--kj-cobalt-deep); border-color: var(--kj-cobalt-deep); }
+.project-window__close:focus-visible { background: var(--kj-pink); color: var(--kj-ink); border-color: var(--kj-pink); }
+.project__cta:focus-visible > span[aria-hidden="true"] { transform: translateX(3px); }
+.contact__row a:focus-visible,
+.footer__bottom a:focus-visible { color: var(--kj-pink); text-decoration: underline; text-decoration-thickness: 1.5px; }
+.contact__row a:focus-visible svg,
+.footer__bottom a:focus-visible svg { transform: translateY(-3px); }
+.project-window__link:focus-visible > span[aria-hidden="true"] { transform: translate(3px, -3px); }
+html[data-theme="dark"] .desktop-app:focus-visible { background: rgba(245,240,231,.1); border-color: var(--kj-pink); }
+.projects__filters button:focus-visible { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: var(--accent); }
+
+/* Efeitos dependentes de cursor: somente em dispositivos com hover real. */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover,
+  .footer__nav a:hover { color: var(--accent-text); opacity: 1; }
+  .nav a:hover::after,
+  .footer__nav a:hover::after { transform: scaleX(1); }
+
+  .btn:hover,
+  .btn:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+  .btn--solid:hover,
+  .btn--solid:focus-visible { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn--outline:hover,
+  .btn--outline:focus-visible { background: var(--text); color: var(--bg); }
+  .btn:hover svg,
+  .btn:focus-visible svg,
+  .btn:hover .btn__icon,
+  .btn:focus-visible .btn__icon,
+  .project__cta:hover > span[aria-hidden="true"],
+  .project__cta:focus-visible > span[aria-hidden="true"] { transform: translateX(3px); }
+.contact__row a:focus-visible,
+.footer__bottom a:focus-visible { color: var(--kj-pink); text-decoration: underline; text-decoration-thickness: 1.5px; }
+.contact__row a:focus-visible svg,
+.footer__bottom a:focus-visible svg { transform: translateY(-3px); }
+  .project-window__link:hover > span[aria-hidden="true"],
+  .project-window__link:focus-visible > span[aria-hidden="true"] { transform: translate(3px, -3px); }
+
+  .project:hover,
+  .project:focus-within { border-bottom-color: var(--accent); }
+  .project:hover .project__figure,
+  .project:focus-within .project__figure { border-color: var(--accent); box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 24%, transparent); }
+  .project:hover .project__figure img,
+  .project:hover .project__figure video,
+  .project:focus-within .project__figure img,
+  .project:focus-within .project__figure video,
+  .hero-work:hover .hero-work__image img,
+  .hero-work:focus-visible .hero-work__image img { transform: scale(1.03); }
+  .project__title a:hover,
+  .project__cta:hover { color: var(--accent-hover); }
+
+  .desktop-app:hover,
+  .desktop-app:focus-visible {
+    transform: translateY(-4px);
+    background: rgba(255,253,248,.76);
+    border-color: var(--accent);
+  }
+  .desktop-app:hover .desktop-app__icon,
+  .desktop-app:focus-visible .desktop-app__icon {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+    box-shadow: 0 6px 0 rgba(32,32,32,.14), 0 12px 20px rgba(32,32,32,.14);
+  }
+  html[data-theme="dark"] .desktop-app:hover,
+  html[data-theme="dark"] .desktop-app:focus-visible {
+    background: rgba(245,240,231,.1);
+    border-color: var(--kj-pink);
+  }
+  .desktop-dock a:hover,
+  .desktop-dock a:focus-visible { background: rgba(245,240,231,.14); border-bottom-color: var(--kj-pink); }
+  .desktop-dock a:hover .dock-icon,
+  .desktop-dock a:focus-visible .dock-icon { transform: translateY(-2px); }
+  .project-window__link:hover,
+  .project-window__link:focus-visible { transform: translateY(-2px); background: var(--kj-cobalt-deep); border-color: var(--kj-cobalt-deep); }
+  .project-window__close:hover,
+  .project-window__close:focus-visible { background: var(--kj-pink); color: var(--kj-ink); border-color: var(--kj-pink); }
+  .projects__filters button:hover,
+  .projects__filters button:focus-visible { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: var(--accent); }
+
+  .project__meta > span:hover,
+  .project__facts dt:hover,
+  .skills li:hover,
+  .project-window__eyebrow span:hover,
+  .desktop-app__category:hover {
+    background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .contact__row a:hover,
+  .footer__bottom a:hover { color: var(--kj-pink); text-decoration: underline; text-decoration-thickness: 1.5px; }
+  .footer__nav a:hover { color: var(--kj-pink); }
+  .contact__row a:hover svg,
+  .footer__bottom a:hover svg { transform: translateY(-3px); }
+}
+
+/* Redução de movimento: preserva estados, remove deslocamentos e zoom. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .project:hover,
+  .project:focus-within,
+  .desktop-app:hover,
+  .desktop-app:focus-visible,
+  .btn:hover,
+  .btn:focus-visible { transform: none !important; }
+  .project__figure img,
+  .project__figure video,
+  .hero-work__image img { transform: none !important; }
+}
+
+/* Stickers and paper notes: a tactile cue without turning every card into motion. */
+@media (hover: hover) and (pointer: fine) {
+  .postit.tilt-l:hover,
+  .postit.tilt-l:focus-within { transform: rotate(-1deg) translateY(-3px); }
+  .postit.tilt-r:hover,
+  .postit.tilt-r:focus-within { transform: rotate(1deg) translateY(-3px); }
+  .polaroid:hover,
+  .polaroid:focus-within { transform: rotate(-.5deg) translateY(-3px); }
+  .scrap__item .tag:hover,
+  .scrap__item .tag:focus-visible { color: var(--accent-text); }
+}

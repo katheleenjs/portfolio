@@ -1,0 +1,30 @@
+node_modules
+dist
+dist-test
+tests/out
+.DS_Store
+Thumbs.db
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and temporary local data
+*.log
+*.db
+*.sqlite
+*.sqlite3
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.cache/
+.vite/
+coverage/
+playwright-report/
+test-results/
+src/assets/images/chrome-profile-temp/

@@ -1,0 +1,97 @@
+/* Além das telas, tem a Kath — diário visual / mural de processo */
+.beyond { background: var(--sunken); }
+.beyond__head { display: grid; gap: var(--sp-4); margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.beyond__title { font-size: var(--fs-h2); line-height: 0.95; letter-spacing: -0.025em; max-width: 13ch; }
+.beyond__title em { color: var(--accent-text); }
+.beyond__lede { color: var(--text-2); max-width: 52ch; }
+
+.scrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "photo"
+    "comic"
+    "cat"
+    "milestone"
+    "study"
+    "note"
+    "code"
+    "now";
+  gap: 1rem;
+  align-items: start;
+}
+.scrap__item { min-width: 0; margin: 0; position: relative; }
+.scrap__photo { grid-area: photo; }
+.scrap__comic { grid-area: comic; }
+.scrap__cat { grid-area: cat; }
+.scrap__milestone { grid-area: milestone; }
+.scrap .postit--lav { grid-area: study; }
+.scrap .postit--peach { grid-area: note; }
+.scrap .code { grid-area: code; }
+.scrap .postit--sage { grid-area: now; }
+
+@media (min-width: 620px) and (max-width: 1019px) {
+  .scrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "photo cat"
+      "comic comic"
+      "milestone study"
+      "milestone note"
+      "code now";
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1019px) {
+  .scrap {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-areas:
+      "photo photo comic comic comic comic cat cat"
+      "milestone milestone milestone milestone study study study study"
+      "milestone milestone milestone milestone note note note note"
+      "code code code code now now now now";
+  }
+}
+
+@media (min-width: 1020px) {
+  .scrap {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "photo photo photo comic comic comic comic comic comic cat cat cat"
+      "milestone milestone milestone milestone study study study study note note note note"
+      "milestone milestone milestone milestone code code code code now now now now";
+    gap: clamp(1.1rem, 1.6vw, 1.6rem);
+  }
+}
+
+/* foto instantânea */
+.polaroid { background: #FBF9F5; padding: 12px 12px 0; box-shadow: 0 14px 28px -16px var(--shadow); color: var(--kj-ink); }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid figcaption { padding: var(--sp-3) 2px var(--sp-4); font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; line-height: 1.15; }
+.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(241, 201, 168, 0.85); }
+.tilt-l { transform: rotate(-1.8deg); } .tilt-r { transform: rotate(1.6deg); }
+
+/* post-it */
+.postit { padding: var(--sp-5); color: var(--kj-ink); box-shadow: 0 12px 22px -14px var(--shadow); }
+.postit--peach { background: var(--kj-pink); } .postit--sage { background: var(--kj-sand); } .postit--lav { background: var(--kj-cobalt); }
+.postit .tag { color: #3F3F3F; }
+.postit p { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.12; margin-top: var(--sp-2); }
+.postit small { display: block; margin-top: var(--sp-3); font-size: var(--fs-caption); color: #3F3F3F; line-height: 1.4; }
+
+/* bloco de código (sempre escuro) */
+.code { background: #121212; color: #E9E5DD; border: 1px solid #333; overflow: hidden; }
+.code__bar { display: flex; justify-content: space-between; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid #333; font-family: var(--font-mono); font-size: var(--fs-label); color: #B2AFA8; }
+.code pre { margin: 0; padding: var(--sp-4); font-family: var(--font-mono); font-size: var(--fs-caption); line-height: 1.7; overflow-x: auto; }
+.code .k { color: #B8A2FF; } .code .v { color: #D9E7D7; } .code .c { color: #9C9992; }
+.code__cap { padding: var(--sp-3) var(--sp-4); border-top: 1px solid #333; font-size: var(--fs-caption); color: #B2AFA8; }
+
+/* captura real do Figma/protótipo */
+.shot { background: var(--surface); border: 1px solid var(--line-control); padding: var(--sp-2); }
+.shot img { width: 100%; }
+.shot figcaption, .cap { padding: var(--sp-3) var(--sp-2) var(--sp-1); font-size: var(--fs-caption); line-height: 1.45; color: var(--text-2); }
+
+.scrap .placeholder { background: repeating-linear-gradient(135deg, transparent 0 10px, var(--line) 10px 11px); }
+.placeholder .tag { color: var(--text-2); }
+.scrap .placeholder--cat { min-height: 15rem; }
+

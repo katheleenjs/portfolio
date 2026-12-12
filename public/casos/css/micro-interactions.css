@@ -1,0 +1,65 @@
+/* Shared KJ case-study microinteractions. Cursor effects are gated to hover devices. */
+:root { --ease-out-expo: cubic-bezier(.22,1,.36,1); --motion-control: .28s var(--ease-out-expo); --motion-card: .52s var(--ease-out-expo); }
+body { font-family: "DM Sans", system-ui, sans-serif; }
+.fx-glow { display: none !important; }
+.fx-tilting { transform: none !important; will-change: auto !important; }
+.fx-par-scale { scale: 1 !important; }
+body :is(h1,h2,h3,h4,.hero-title,.case-title,.section-title) { font-family: "Syne", system-ui, sans-serif; }
+body :is(.tag,.eyebrow,.meta,.metadata,.project-meta,.case-label) { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem; letter-spacing: .04em; }
+/* Links e botões respondem rápido; superfícies maiores usam o tempo de card. */
+body a, body button {
+  transition: color var(--motion-control), background-color var(--motion-control), border-color var(--motion-control), box-shadow var(--motion-control), transform var(--motion-control), opacity var(--motion-control);
+}
+body .project-card, body .skill-card, body .process-item, body .challenge-card, body .version-card,
+body .showcase-image, body .learning-grid article, body .ui-principles article {
+  transition: color var(--motion-control), background-color var(--motion-control), border-color var(--motion-card), box-shadow var(--motion-card), transform var(--motion-card), opacity var(--motion-control);
+}
+body :is(a,button):focus-visible { outline: 3px solid #2949CE; outline-offset: 4px; }
+body :is(.theme-toggle,.lightbox-close):focus-visible,
+body :is(.btn-primary,.btn-secondary,.contact-button):focus-visible { transform: translateY(-2px); }
+body :is(.hero-social a,.contact-links a,.sh-footer-socials a):focus-visible { transform: translateY(-3px); }
+body .project-link:focus-visible i,
+body .eco30-link:focus-visible span,
+body .closing-link:focus-visible { transform: translateX(3px); }
+body a:focus-visible { color: #2949CE; }
+body :is(.project-card,.skill-card,.process-item,.challenge-card,.version-card,.showcase-image,.learning-grid article,.ui-principles article):focus-within {
+  transform: translateY(-4px);
+  border-color: #2949CE;
+}
+@media (hover: hover) and (pointer: fine) {
+  body :is(.project-card,.skill-card,.process-item,.challenge-card,.version-card,.showcase-image,.learning-grid article,.ui-principles article,.screen-card,.problem-card,.research-card,.quote,.insight,.flow-step,.feature-item,.highlight,.floating-card,.color-card):hover {
+    transform: translateY(-4px);
+    box-shadow: none;
+    filter: none;
+    border-color: #2949CE;
+  }
+  body :is(.project-card,.screen-card,.showcase-image):hover img,
+  body .showcase-image:hover video { transform: scale(1.03); filter: none; }
+  body :is(.theme-toggle,.lightbox-close):hover { transform: translateY(-2px); box-shadow: none; }
+  body :is(.btn-primary,.btn-secondary,.contact-button):hover { transform: translateY(-2px); box-shadow: none; }
+  body :is(.hero-social a,.contact-links a,.sh-footer-socials a):hover { transform: translateY(-3px); }
+  body :is(.theme-toggle,.btn-primary,.btn-secondary,.contact-button,.skill-card,.project-card):hover { box-shadow: none; }
+  body .project-link:hover i,
+  body .eco30-link:hover span,
+  body .closing-link:hover { transform: translateX(3px); }
+  body .eco-scene { animation: none; box-shadow: var(--eco-shadow, 0 20px 45px rgba(0,0,0,.14)); }
+  body .eco-scene:hover { filter: none; box-shadow: var(--eco-shadow, 0 20px 45px rgba(0,0,0,.14)); }
+  body .eco-scene:hover .eco-card { transform: translate(-50%, -50%); }
+  body a:hover { color: #2949CE; }
+  body button:hover { border-color: #2949CE; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  body :is(.project-card,.skill-card,.process-item,.challenge-card,.version-card,.showcase-image,.learning-grid article,.ui-principles article):hover,
+  body :is(.project-card,.skill-card,.process-item,.challenge-card,.version-card,.showcase-image,.learning-grid article,.ui-principles article):focus-within { transform: none !important; }
+}
+
+/* Recruiter TL;DR: concise case overview */
+.case-tldr{max-width:1200px;margin:clamp(1.5rem,4vw,3rem) auto;padding:clamp(1rem,2.8vw,2rem);background:#E9A6B5;color:#202020;border:1px solid #202020;box-shadow:7px 7px 0 rgba(32,32,32,.12)}
+.case-tldr h2{font:800 clamp(1.25rem,2vw,1.7rem)/1.1 "Syne",sans-serif;margin:0 0 1rem;text-transform:uppercase}
+.case-tldr dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.case-tldr dt{font:600 .8125rem/1.35 "JetBrains Mono",monospace;text-transform:uppercase;margin-bottom:.35rem}
+.case-tldr dd{margin:0;font:400 .95rem/1.5 "Plus Jakarta Sans",sans-serif}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;z-index:9999;pointer-events:none}.reading-progress span{display:block;width:100%;height:100%;background:#2949CE;transform:scaleX(0);transform-origin:left}
+@media(max-width:767px){.case-tldr dl{grid-template-columns:1fr 1fr}}@media(max-width:440px){.case-tldr dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reading-progress span{transition:none}}

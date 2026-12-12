@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F0E7">
+
+    <title>EcoViva: estudo de caso | Katheleen Jesus</title>
+  <meta name="description" content="Estudo de caso da EcoViva: plataforma de cursos sobre sustentabilidade, desenvolvida em grupo no programa Transforme-se, com foco em UX/UI.">
+  <link rel="canonical" href="https://katheleenjs.github.io/kj-portfolio/casos/ecoviva.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Katheleen Jesus">
+  <meta property="og:url" content="https://katheleenjs.github.io/kj-portfolio/casos/ecoviva.html">
+  <meta property="og:title" content="EcoViva: estudo de caso | Katheleen Jesus">
+  <meta property="og:description" content="Estudo de caso da EcoViva: plataforma de cursos sobre sustentabilidade, desenvolvida em grupo no programa Transforme-se, com foco em UX/UI.">
+  <meta property="og:image" content="https://katheleenjs.github.io/kj-portfolio/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+
+    <!-- CSS principal do portfólio -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS específico do case -->
+    <link rel="stylesheet" href="css/ecoviva.css">
+
+    <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/kj-brand.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var light = saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+                document.documentElement.setAttribute("data-theme", light ? "light" : "dark");
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/micro-interactions.css">
+</head>
+
+<body class="ecoviva-page">
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+    <!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+    <a class="sh-skip" href="#main" data-i18n="common.skip">Pular para o conteúdo</a>
+    <header class="sh-header">
+        <nav class="sh-nav" aria-label="Navegação principal" data-i18n-attr="aria-label:common.nav.main">
+            <a class="sh-logo" href="../index.html#home" aria-label="Katheleen Jesus, início" data-i18n-attr="aria-label:common.nav.home">
+                <img class="sh-logo-light" src="assets/images/LogoBlack.png" alt="" width="40" height="40">
+                <img class="sh-logo-dark" src="assets/images/LogoWhite.png" alt="" width="40" height="40">
+            </a>
+
+            <ul class="sh-menu" id="sh-menu">
+                <li><a href="#projeto">Projeto</a></li>
+                <li><a href="#desafio">Desafio</a></li>
+                <li><a href="#processo">Processo</a></li>
+                <li><a href="#identidade">Identidade</a></li>
+                <li><a href="#solucao">Solução</a></li>
+                <li><a href="#ecochallenge">Eco30</a></li>
+            </ul>
+
+            <div class="sh-actions">
+                <div class="sh-lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:common.lang.group" data-i18n-skip>
+                    <button type="button" data-lang="pt" aria-pressed="true" lang="pt" aria-label="Português">PT</button>
+                    <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+                    <button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+                </div>
+                <button type="button" class="sh-theme" data-sh-theme aria-label="Ativar modo claro" data-i18n-attr="aria-label:common.theme.toLight"
+                    aria-pressed="false">
+                    <svg class="sh-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                    </svg>
+                    <svg class="sh-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                    </svg>
+                </button>
+                <button type="button" class="sh-menu-toggle" data-sh-menu-toggle aria-label="Abrir menu" data-i18n-attr="aria-label:common.menu.open"
+                    aria-expanded="false" aria-controls="sh-menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <!-- =====================================================
+     HERO
+===================================================== -->
+
+        <section class="case-hero" aria-labelledby="case-title">
+
+            <div class="hero-background"></div>
+
+            <div class="hero-content">
+
+                <span class="case-eyebrow">
+                    CASE DE ESTUDO · UX/UI DESIGN
+                </span>
+
+                <h1 id="case-title">
+                    Eco<span>Viva</span>
+                </h1>
+
+                <p class="hero-description">
+                    Uma proposta de plataforma criada para aproximar sustentabilidade da rotina das pessoas.
+                </p>
+
+
+                <div class="hero-tags">
+
+                    <span>UX Research</span>
+                    <span>UX/UI Design</span>
+                    <span>Projeto acadêmico</span>
+
+                </div>
+
+
+                <a href="#projeto" class="hero-scroll">
+
+                    <span>Explorar case</span>
+
+                    <span class="scroll-arrow" aria-hidden="true">
+                        ↓
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- VISUAL INTERATIVO -->
+
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="eco-scene">
+
+                    <div class="eco-sun"></div>
+
+                    <div class="eco-mountain mountain-one"></div>
+                    <div class="eco-mountain mountain-two"></div>
+
+                    <div class="eco-tree tree-one"></div>
+                    <div class="eco-tree tree-two"></div>
+                    <div class="eco-tree tree-three"></div>
+
+                    <div class="eco-card">
+
+                        <span>EcoViva</span>
+
+                        <strong>
+                            Pequenas ações.
+                            Grandes impactos.
+                        </strong>
+
+                        <div class="eco-card-line"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     01 / O PROJETO
+===================================================== -->
+
+<section class="case-tldr" aria-labelledby="case-tldr-title">
+      <h2 id="case-tldr-title" data-i18n="case.tldr.title">Resumo para recrutadores</h2>
+      <dl>
+        <div><dt data-i18n="case.tldr.problem">Problema / contexto</dt><dd data-i18n="case.tldr.eco.problem"></dd></div>
+        <div><dt data-i18n="case.tldr.role">Meu papel</dt><dd data-i18n="case.tldr.eco.role"></dd></div>
+        <div><dt data-i18n="case.tldr.tools">Ferramentas</dt><dd data-i18n="case.tldr.eco.tools"></dd></div>
+        <div><dt data-i18n="case.tldr.learning">Impacto / aprendizado</dt><dd data-i18n="case.tldr.eco.learning"></dd></div>
+      </dl>
+    </section>
+
+        <section class="case-section project-section" id="projeto" aria-labelledby="project-title">
+
+            <div class="section-index">
+                01
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    VISÃO GERAL
+                </span>
+
+                <h2 id="project-title">
+                    Como transformar sustentabilidade
+                    em uma experiência acessível e próxima?
+                </h2>
+
+                <div class="project-introduction">
+
+                    <div class="project-text">
+
+                        <p class="large-text">
+                            A EcoViva nasceu como uma proposta de educação ambiental e se transformou em uma experiência de curadoria de conteúdos e práticas sustentáveis, com foco em tornar o tema mais acessível e relevante para o cotidiano.
+                        </p>
+
+                        <p>
+                            A ideia inicial era criar uma plataforma com cursos próprios. Durante o processo, percebi que a proposta ganhava mais força quando os conteúdos eram organizados em uma experiência mais clara,
+                            com caminhos de descoberta e uma estrutura mais próxima da rotina das pessoas.
+                        </p>
+
+                    </div>
+
+                    <aside class="project-info">
+
+                        <div class="info-item">
+
+                            <span>Meu papel</span>
+
+                            <strong>
+                                UX Designer
+                            </strong>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <span>Contexto</span>
+
+                            <strong>
+                                Projeto acadêmico
+                            </strong>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <span>Área</span>
+
+                            <strong>
+                                Educação · Sustentabilidade
+                            </strong>
+
+                        </div>
+
+                        <div class="info-item">
+
+                            <span>Duração</span>
+
+                            <strong>
+                                3 meses
+                            </strong>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+
+                <!-- MINI INSIGHT -->
+
+                <div class="case-insight">
+
+                    <span class="insight-icon" aria-hidden="true">
+                        
+                    </span>
+
+                    <div>
+
+                        <span class="insight-label">
+                            UMA MUDANÇA IMPORTANTE
+                        </span>
+
+                        <p>
+                            O projeto deixou de ser apenas uma plataforma de cursos para se tornar uma experiência de
+                            descoberta, organização e acesso a conteúdos sustentáveis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+     02 / DESAFIO
+===================================================== -->
+
+        <section class="case-section challenge-section" id="desafio" aria-labelledby="challenge-title">
+
+            <div class="section-index">
+                02
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    O DESAFIO
+                </span>
+
+                <h2 id="challenge-title">
+                    Não bastava falar sobre sustentabilidade.
+                    Era preciso torná-la mais fácil de explorar.
+                </h2>
+
+
+                <div class="challenge-grid">
+
+                    <article class="challenge-card">
+
+                        <span class="card-number">01</span>
+
+                        <h3>
+                            Informação dispersa
+                        </h3>
+
+                        <p>
+                            Encontrar conteúdos relacionados à sustentabilidade nem sempre é simples quando eles estão espalhados por diferentes plataformas.
+                        </p>
+
+                    </article>
+
+                    <article class="challenge-card">
+
+                        <span class="card-number">02</span>
+
+                        <h3>
+                            Excesso de possibilidades
+                        </h3>
+
+                        <p>
+                            Uma grande quantidade de conteúdos pode dificultar a escolha de por onde começar.
+                        </p>
+
+                    </article>
+
+
+                    <article class="challenge-card">
+
+                        <span class="card-number">03</span>
+
+                        <h3>
+                            Distância entre intenção e ação
+                        </h3>
+
+                        <p>
+                            Saber que sustentabilidade é importante não significa necessariamente transformar esse
+                            conhecimento em hábitos.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="challenge-question">
+
+                    <span>
+                        PERGUNTA DE PROJETO
+                    </span>
+
+                    <blockquote>
+                        “Como podemos ajudar pessoas a encontrar conteúdos sustentáveis relevantes e transformar
+                        aprendizado em pequenas ações?”
+                    </blockquote>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     03 / DESCOBERTA & PROCESSO
+===================================================== -->
+
+        <section class="case-section process-section" id="processo" aria-labelledby="process-title">
+
+            <div class="section-index">
+                03
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    DESCOBERTA & PROCESSO
+                </span>
+
+                <h2 id="process-title">
+                    O projeto mudou conforme
+                    entendíamos melhor o problema.
+                </h2>
+
+
+                <div class="process-timeline">
+
+
+                    <article class="process-step">
+
+                        <div class="process-marker">
+                            01
+                        </div>
+
+                        <div class="process-content">
+
+                            <span>
+                                IMERSÃO
+                            </span>
+
+                            <h3>
+                                Entendimento do contexto
+                            </h3>
+
+                            <p>
+                                Começamos entendendo o cenário da
+                                sustentabilidade e os desafios relacionados
+                                ao acesso e consumo de conteúdos educativos.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <div class="process-marker">
+                            02
+                        </div>
+
+                        <div class="process-content">
+
+                            <span>
+                                DEFINIÇÃO
+                            </span>
+
+                            <h3>
+                                Repensando a proposta
+                            </h3>
+
+                            <p>
+                                A primeira ideia era desenvolver uma
+                                plataforma com cursos próprios. Durante
+                                o processo, percebemos que uma proposta
+                                de curadoria poderia ampliar as possibilidades
+                                de conteúdo.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <div class="process-marker">
+                            03
+                        </div>
+
+                        <div class="process-content">
+
+                            <span>
+                                IDEAÇÃO
+                            </span>
+
+                            <h3>
+                                Organização da experiência
+                            </h3>
+
+                            <p>
+                                Estruturamos categorias, cursos,
+                                recomendações e caminhos de descoberta
+                                para tornar a navegação mais simples.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="process-step">
+
+                        <div class="process-marker">
+                            04
+                        </div>
+
+                        <div class="process-content">
+
+                            <span>
+                                ITERAÇÃO
+                            </span>
+
+                            <h3>
+                                Feedback e refinamento
+                            </h3>
+
+                            <p>
+                                A primeira versão foi analisada e
+                                refinada a partir dos feedbacks recebidos,
+                                resultando em uma experiência mais clara,
+                                consistente e alinhada à proposta.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+                <!-- VISUAL PROCESSO -->
+
+                <div class="process-visual">
+
+                    <div class="process-caption">
+                        <span>DO CONCEITO À SOLUÇÃO</span>
+
+                        <p>
+                            Um processo de evolução contínua,
+                            em vez de uma solução definida desde o início.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="eco-contribution">
+                    <div>
+                        <span class="visual-label">MINHA ATUAÇÃO NO GRUPO</span>
+                        <h3>Organizei caminhos para tornar a proposta navegável.</h3>
+                    </div>
+                    <div>
+                        <p>
+                            A EcoViva foi desenvolvida em grupo durante o programa Transforme-se. Minha atuação foi como
+                            UX Designer.
+                        </p>
+                        <p>
+                            Como UX Designer no grupo, realizei pesquisa de referências e benchmarking, participei da
+                            definição da identidade visual, organizei fluxos de navegação e desenvolvi protótipos no Figma.
+                            As decisões foram construídas em colaboração com a equipe.
+                        </p>
+                        <p class="eco-contribution-note">
+                            Não houve pesquisa quantitativa formal. A proposta e os protótipos apresentados não devem ser
+                            entendidos como resultados de validação com usuários.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     04 / IDENTIDADE VISUAL
+===================================================== -->
+
+        <section class="case-section identity-section" id="identidade" aria-labelledby="identity-title">
+
+            <div class="section-index">
+                04
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    IDENTIDADE & UI
+                </span>
+
+                <h2 id="identity-title">
+                    Uma identidade inspirada
+                    na natureza, sem perder clareza.
+                </h2>
+
+
+                <div class="identity-intro">
+
+                    <div>
+
+                        <p class="large-text">
+                            A identidade visual combina elementos
+                            naturais com uma interface simples e
+                            contemporânea.
+                        </p>
+
+                        <p>
+                            A intenção era transmitir sustentabilidade
+                            sem recorrer apenas a símbolos óbvios,
+                            mantendo uma linguagem visual leve,
+                            acolhedora e acessível.
+                        </p>
+
+                    </div>
+
+
+                    <div class="identity-symbol">
+
+                        <div class="symbol-inner">
+                            <img src="./assets/images/Logo_EcoViva.png" alt="LogoEcoviva" width="150" height="60">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PALETA -->
+
+                <div class="visual-block">
+
+                    <span class="visual-label">
+                        PALETA
+                    </span>
+
+                    <h3>
+                        Cores que aproximam a experiência da natureza.
+                    </h3>
+
+
+                    <div class="color-palette">
+
+                        <div class="color-card color-bg">
+                            <span>#F5F7F6</span>
+                        </div>
+
+                        <div class="color-card color-dark">
+                            <span>#333333</span>
+                        </div>
+
+                        <div class="color-card color-dark-green">
+                            <span>#256428</span>
+                        </div>
+
+                        <div class="color-card color-green">
+                            <span>#4CAF50</span>
+                        </div>
+
+                        <div class="color-card color-light-green">
+                            <span>#68B669</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- UI PRINCÍPIOS -->
+
+                <div class="visual-block">
+
+                    <span class="visual-label">
+                        PRINCÍPIOS DE UI
+                    </span>
+
+                    <div class="ui-principles">
+
+                        <article>
+                            <span>01</span>
+                            <strong>Clareza</strong>
+                            <p>
+                                Informações organizadas para facilitar
+                                a compreensão e a tomada de decisão.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>02</span>
+                            <strong>Leveza</strong>
+                            <p>
+                                Elementos visuais naturais sem competir
+                                com o conteúdo principal.
+                            </p>
+                        </article>
+
+                        <article>
+                            <span>03</span>
+                            <strong>Acessibilidade</strong>
+                            <p>
+                                Contraste, hierarquia e navegação pensados
+                                para diferentes perfis de usuários.
+                            </p>
+                        </article>
+                    
+                        <article>
+
+                            <span>05</span>
+
+                            <h3>
+                                Empresas que Inspiram
+                            </h3>
+
+                            <p>
+                                Referências de empresas e iniciativas sustentáveis ampliam a curadoria para além dos cursos.
+                            </p>
+
+                        </article>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+     05 / SOLUÇÃO
+===================================================== -->
+
+        <section class="case-section solution-section" id="solucao" aria-labelledby="solution-title">
+
+            <div class="section-index">
+                05
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    A SOLUÇÃO
+                </span>
+
+                <h2 id="solution-title">
+                    De uma plataforma de cursos
+                    para uma experiência de curadoria.
+                </h2>
+
+
+                <div class="solution-intro">
+
+                    <p class="large-text">
+                        A versão final organiza conteúdos sustentáveis
+                        de diferentes fontes em uma experiência única,
+                        ajudando o usuário a descobrir conteúdos
+                        relevantes de forma mais simples.
+                    </p>
+
+                </div>
+
+
+                <!-- FEATURES -->
+
+                <div class="solution-features">
+
+                    <article>
+
+                        <span>01</span>
+
+                        <h3>
+                            Curadoria de cursos
+                        </h3>
+
+                        <p>
+                            Conteúdos organizados por temas e categorias
+                            para facilitar a descoberta.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <span>02</span>
+
+                        <h3>
+                            Recomendações
+                        </h3>
+
+                        <p>
+                            Destaques e sugestões ajudam o usuário
+                            a encontrar um ponto de partida.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <span>03</span>
+
+                        <h3>
+                            Categorias
+                        </h3>
+
+                        <p>
+                            Sustentabilidade, reciclagem, consumo
+                            consciente e ESG organizam o conteúdo.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <span>04</span>
+
+                        <h3>
+                            Desafio Eco30
+                        </h3>
+
+                        <p>
+                            Uma experiência prática para transformar
+                            conhecimento em pequenas ações sustentáveis.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- SCREENSHOT FINAL -->
+
+                <div class="solution-showcase">
+
+                    <div class="showcase-image">
+
+                        <video class="eco-demo" data-eco-demo width="1152" height="648" muted loop playsinline preload="none"
+                            poster="assets/images/ecoviva-home-final-poster.webp" aria-label="Tela inicial da versão final da EcoViva, com uma floresta ao fundo e acesso aos cursos e ao Desafio Eco30">
+                            <source src="assets/images/ecoviva-home-final.webm" type="video/webm">
+                            <source src="assets/images/ecoviva-home-final.mp4" type="video/mp4">
+                        </video>
+
+                    </div>
+
+                    <div class="showcase-copy">
+
+                        <span>
+                            HOME · VERSÃO FINAL
+                        </span>
+
+                        <h3>
+                            Uma entrada mais visual
+                            para a experiência.
+                        </h3>
+
+                        <p>
+                            A home final utiliza uma imagem de natureza
+                            como elemento de conexão emocional com o tema,
+                            enquanto mantém os principais caminhos da
+                            experiência visíveis e objetivos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     06 / DESAFIO ECO30
+===================================================== -->
+
+        <section class="eco30-section" id="ecochallenge" aria-labelledby="eco30-title">
+
+            <div class="eco30-background"></div>
+
+            <div class="eco30-content">
+
+                <span class="section-label">
+                    EXPERIÊNCIA PROPOSTA
+                </span>
+
+                <h2 id="eco30-title">
+                    Desafio Eco30
+                </h2>
+
+                <p class="eco30-subtitle">
+                    30 dias para transformar pequenas ações em hábitos mais sustentáveis.
+                </p>
+
+                <div class="eco30-layout">
+
+                    <div class="eco30-info">
+
+                        <p class="eco30-lead">
+                            Como UX Designer no grupo, organizei fluxos e protótipos para aproximar o conteúdo de práticas
+                            cotidianas. Idealizei o Eco30 como um percurso delimitado: uma ação sustentável por dia ao
+                            longo de 30 dias. O prazo organiza a proposta e dá um ponto de partida concreto; não é uma
+                            promessa de que hábitos se formem nesse tempo.
+                        </p>
+
+                        <p>
+                            Na proposta desenvolvida em equipe, o calendário organiza os dias e oferece referências para
+                            acompanhar a participação. Pensei o acompanhamento do progresso para deixar o percurso visível;
+                            sua utilidade e qualquer efeito sobre a continuidade seguem como hipóteses, ainda sem validação
+                            com participantes.
+                        </p>
+
+                        <a href="#evolucao" class="eco30-link">
+                            Ver evolução do projeto
+                            <span aria-hidden="true">↓</span>
+                        </a>
+
+                    </div>
+
+
+                    <figure class="eco30-visual" aria-labelledby="eco30-visual-title"
+                        aria-describedby="eco30-visual-note">
+                        <div class="eco30-visual-heading">
+                            <div>
+                                <span class="eco30-visual-kicker">PERCURSO IDEALIZADO</span>
+                                <h3 id="eco30-visual-title">30 dias</h3>
+                            </div>
+                            <span class="eco30-visual-range" aria-hidden="true">01 - 30</span>
+                        </div>
+
+                        <ol class="eco30-days" aria-hidden="true">
+                            <li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li>
+                            <li>07</li><li>08</li><li>09</li><li>10</li><li>11</li><li>12</li>
+                            <li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li>
+                            <li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li>
+                            <li>25</li><li>26</li><li>27</li><li>28</li><li>29</li><li>30</li>
+                        </ol>
+
+                        <figcaption id="eco30-visual-note">
+                            Cada marca representa um dia da proposta. A visualização explica a duração; não é uma tela
+                            do protótipo nem um registro de progresso de participantes.
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     07 / EVOLUÇÃO DO PROJETO
+===================================================== -->
+
+        <section class="case-section evolution-section" id="evolucao" aria-labelledby="evolution-title">
+
+            <div class="section-index">
+                07
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    EVOLUÇÃO
+                </span>
+
+                <h2 id="evolution-title">
+                    A primeira versão não era o ponto final.
+                </h2>
+
+                <p class="section-intro">
+                    Um dos principais aprendizados do projeto foi
+                    perceber como feedbacks podem mudar não apenas
+                    a interface, mas a própria direção de uma solução.
+                </p>
+
+
+                <!-- ANTES / DEPOIS -->
+
+                <div class="before-after">
+
+                    <!-- PRIMEIRA VERSÃO -->
+
+                    <article class="version-card">
+
+                        <div class="version-header">
+
+                            <span>
+                                PRIMEIRA VERSÃO
+                            </span>
+
+                            <span>
+                                01
+                            </span>
+
+                        </div>
+
+
+                        <div class="version-image">
+
+                            <img width="2160" height="2610" src="assets/images/ecoviva-primeira-versao.webp"
+                                alt="Primeira versão da EcoViva, concebida inicialmente como uma plataforma de cursos próprios"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="version-content">
+
+                            <h3>
+                                Uma plataforma de cursos próprios
+                            </h3>
+
+                            <p>
+                                A proposta inicial concentrava a experiência
+                                em cursos desenvolvidos pela própria EcoViva.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SETA -->
+
+                    <div class="evolution-arrow" aria-hidden="true">
+                        →
+                    </div>
+
+
+                    <!-- VERSÃO FINAL -->
+
+                    <article class="version-card version-final">
+
+                        <div class="version-header">
+
+                            <span>
+                                VERSÃO FINAL
+                            </span>
+
+                            <span>
+                                02
+                            </span>
+
+                        </div>
+
+
+                        <div class="version-image">
+
+                            <img width="2160" height="3363" src="assets/images/ecoviva-cursos.webp"
+                                alt="Versão final da EcoViva, apresentada como uma plataforma de curadoria de cursos sustentáveis"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="version-content">
+
+                            <h3>
+                                Uma experiência de curadoria
+                            </h3>
+
+                            <p>
+                                A solução passou a reunir cursos e
+                                conteúdos externos, ampliando a proposta
+                                e tornando a experiência mais flexível.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- FEEDBACK -->
+
+                <div class="feedback-highlight">
+
+                    <span>
+                        O QUE MUDOU?
+                    </span>
+
+                    <p>
+                        A evolução não aconteceu apenas visualmente.
+                        O feedback ajudou a questionar a proposta
+                        inicial e levou a uma solução mais coerente
+                        com o problema que queríamos resolver.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     08 / APRENDIZADOS
+===================================================== -->
+
+        <section class="case-section learnings-section" id="aprendizados" aria-labelledby="learnings-title">
+
+            <div class="section-index">
+                08
+            </div>
+
+            <div class="section-content">
+
+                <span class="section-label">
+                    APRENDIZADOS
+                </span>
+
+                <h2 id="learnings-title">
+                    O maior aprendizado foi entender
+                    que UX também é saber mudar de direção.
+                </h2>
+
+                <div class="learning-grid">
+
+                    <article>
+
+                        <span>01</span>
+
+                        <h3>
+                            Feedback não é etapa final
+                        </h3>
+
+                        <p>
+                            Feedbacks podem revelar problemas na própria
+                            definição da solução e não apenas na interface.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <span>02</span>
+
+                        <h3>
+                            Menos pode ser mais
+                        </h3>
+
+                        <p>
+                            Uma experiência mais focada pode facilitar
+                            a descoberta e reduzir a sobrecarga de informação.
+                        </p>
+
+                    </article>
+
+
+                    <article>
+
+                        <span>03</span>
+
+                        <h3>
+                            Design é colaboração
+                        </h3>
+
+                        <p>
+                            As decisões foram construídas em equipe,
+                            considerando diferentes perspectivas ao longo
+                            do projeto.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="learning-closing">
+
+                    <span>
+                        REFLEXÃO
+                    </span>
+
+                    <p>
+                        A EcoViva me mostrou que um bom projeto não
+                        precisa nascer pronto. Ele precisa estar aberto
+                        para ser questionado, testado e melhorado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+     CONCLUSÃO
+===================================================== -->
+
+        <section class="case-closing">
+
+            <div class="closing-content">
+
+                <span>
+                    ECO VIVA · CASE DE ESTUDO
+                </span>
+
+                <h2>
+                    Pequenas decisões de design
+                    também podem gerar grandes mudanças.
+                </h2>
+
+                <p>
+                    Este projeto foi uma oportunidade de praticar
+                    pesquisa, estruturação de informação, UI Design
+                    e principalmente iteração a partir de feedbacks.
+                </p>
+
+
+                <a href="../index.html#projetos" class="closing-link">
+
+                    Ver outros projetos
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="sh-footer">
+        <div class="sh-footer-inner">
+            <div class="sh-footer-cta">
+                <p class="sh-footer-kicker" data-i18n="common.footer.kicker">Disponível para oportunidades e colaborações</p>
+                <div class="sh-footer-cta-row">
+                    <div class="sh-footer-copy">
+                        <h2 data-i18n="common.footer.headline">Boas ideias começam com uma conversa.</h2>
+                    </div>
+                    <a class="sh-footer-email" href="mailto:katheleenjds@gmail.com" aria-label="Enviar e-mail para Katheleen Jesus" data-i18n-attr="aria-label:common.footer.emailAria">
+<span data-i18n="common.footer.email">Enviar e-mail</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7M7 7h10v10" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="sh-footer-bottom">
+                <a class="sh-footer-signature" href="../index.html#home" aria-label="Katheleen Jesus, início" data-i18n-attr="aria-label:common.nav.home">
+                    <span class="sh-signature-mark" aria-hidden="true">KJ</span>
+                    <span>
+                        <span class="sh-signature-name">Katheleen Jesus</span>
+                        <span class="sh-signature-role">Product Designer</span>
+                    </span>
+                </a>
+                <nav class="sh-footer-socials" aria-label="Perfis profissionais" data-i18n-attr="aria-label:common.footer.socials">
+                    <a href="https://linkedin.com/in/katheleenjesus/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/katheleenjs" target="_blank" rel="noopener">GitHub</a>
+                </nav>
+                <p class="sh-copyright">© <time data-current-year datetime="2026">2026</time> Katheleen Jesus</p>
+                <button type="button" class="sh-top" data-sh-top aria-label="Voltar ao topo" data-i18n-attr="aria-label:common.footer.top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./src/i18n.js"></script>
+    <script src="./src/shared.js"></script>
+    <script src="./src/ecoviva.js"></script>
+    <script src="./src/effects.js" defer></script>
+<script>
+(function(){var bar=document.querySelector('[data-reading-progress]');if(!bar)return;var raf=0;function update(){raf=0;var d=document.documentElement,m=d.scrollHeight-d.clientHeight,p=m>0?Math.max(0,Math.min(1,window.scrollY/m)):0;bar.style.transform='scaleX('+p+')';}function schedule(){if(!raf)raf=requestAnimationFrame(update);}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();})();
+</script>
+</body>
+
+</html>

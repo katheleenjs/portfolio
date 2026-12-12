@@ -1,0 +1,176 @@
+/* =========================================================
+   A11Y.CSS — camada de acessibilidade (WCAG 2.2 AA)
+   Carregado POR ÚLTIMO em todas as páginas. Cada regra aqui existe por
+   uma medição de scripts/a11y-audit.py; nada é decorativo.
+
+   1. Foco visível       2. Alvos de interação      3. Texto que "acende"
+   4. Cores funcionais da Home (tokens, não literais)
+   5. Rodapé             6. Pular para o conteúdo   7. Modo de alto contraste
+========================================================= */
+
+/* 1. FOCO ---------------------------------------------------
+   Anel de 3px com recuo de 3px: é desenhado sobre o fundo da página,
+   não sobre o preenchimento do controle, então funciona também em botões
+   roxos. Cor = --color-focus (≥3:1 em todas as superfícies, ver
+   scripts/check-token-contrast.js). Nunca depende de glow. */
+html body :is(a, button, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.sh-footer {
+    --color-focus: #B8A2FF;          /* rodapé é sempre escuro */
+}
+
+/* 2. ALVOS DE INTERAÇÃO (padrão do projeto: 44×44; WCAG 2.5.8: 24×24) */
+html body .sh-lang button {
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+}
+
+html body :is(.sh-theme, .sh-menu-toggle, .sh-top, .sh-footer-socials a) {
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+}
+
+html body :is(.sh-logo, .logo, .sh-footer-signature, .sh-footer-email, .sh-menu a, .nav-menu a,
+    .project-link, .eco30-link, .contact-links a, .back-link, .case-nav a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+}
+
+html body .sh-menu a {
+    padding-block: 0;
+}
+
+@media (max-width: 900px) {
+    html body .sh-menu a {
+        display: flex;
+    }
+}
+
+/* 3. TEXTO QUE "ACENDE" ao rolar (.fx-scrub)
+   Antes: o texto não lido ficava a 24% de opacidade (~1,5:1). Agora o estado
+   "ainda não lido" mantém 68% de opacidade da cor do texto (≥4,5:1 nos dois
+   temas); o efeito continua, mas o conteúdo é sempre legível. */
+html body .fx-scrub {
+    background-image: linear-gradient(180deg,
+            var(--fx-ink) 0,
+            var(--fx-ink) calc(var(--fx-p, 0) * 125% - 25%),
+            color-mix(in srgb, var(--fx-ink) 68%, transparent) calc(var(--fx-p, 0) * 125%),
+            color-mix(in srgb, var(--fx-ink) 68%, transparent) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body .fx-scrub {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        color: var(--fx-ink);
+    }
+}
+
+@media (forced-colors: active) {
+    html body .fx-scrub {
+        background: none;
+        -webkit-text-fill-color: CanvasText;
+        color: CanvasText;
+    }
+}
+
+/* 4. COR FUNCIONAL DA HOME
+   Roxo claro (#B8A2FF/#8E7CE8) é decorativo. Texto e botões usam tokens
+   com contraste medido. */
+html body #typing-text {
+    color: var(--color-accent-text);
+}
+
+html[data-theme] body :is(.section-title span, .about-content span, .project-category, .process-number,
+    .contact-label, .hero-tag) {
+    color: var(--color-accent-text);
+    opacity: 1;                      /* o rótulo estava a 85%: derrubava o contraste */
+}
+
+html[data-theme] body .hero-tag {
+    background: var(--color-accent-soft);
+    border-color: var(--color-border-control);
+}
+
+html body :is(.btn-primary, .contact-button) {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border: 1px solid transparent;
+    box-shadow: var(--elevation-2);
+}
+
+@media (hover: hover) and (pointer: fine) {html body :is(.btn-primary, .contact-button):hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+}}
+
+html body :is(.btn-primary, .contact-button):active {
+    background: var(--color-accent-active);
+    transform: none;
+}
+
+html body .btn-secondary {
+    border-color: var(--color-border-control);
+}
+
+html body .contact-links a {
+    color: var(--color-text-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {html body .contact-links a:hover {
+    color: var(--color-text-primary);
+}}
+
+/* 5. RODAPÉ (copyright herdava cor da página: 1,6:1 na EcoViva) */
+html body :is(.sh-copyright, .sh-copyright time) {
+    color: var(--sh-muted);
+}
+
+/* 6. PULAR PARA O CONTEÚDO */
+html body a.sh-skip {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    min-height: var(--target-min);
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 7. ALTO CONTRASTE DO SISTEMA (forced-colors) */
+@media (forced-colors: active) {
+    .sh-lang button[aria-pressed="true"] {
+        outline: 2px solid Highlight;
+    }
+}
+
+/* Texto longo: medida de leitura confortável */
+html body :is(.case-text, .overview-intro, .hero-description) {
+    max-width: var(--measure);
+}
+
+/* <main> é destino do "pular para o conteúdo" (foco programático): sem anel */
+main:focus {
+    outline: none;
+}
+
+/* EcoViva: hero, fecho e bloco de processo são SEMPRE verde-escuros, nos dois temas.
+   O texto "que acende" (.fx-scrub) herdava a tinta do tema (escura no claro) e
+   ficava invisível sobre o verde. Aqui a tinta é fixa e clara. */
+html body :is(.case-hero, .case-closing, .process-visual) {
+    --fx-ink: #F0F4EF;
+}
+
+/* Alvos: links curtos de menu e o "Explorar case" não podem ficar abaixo de 44px */
+html body :is(.sh-menu a, .nav-menu a, .hero-scroll) {
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+    justify-content: center;
+}
+
+html body .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+}

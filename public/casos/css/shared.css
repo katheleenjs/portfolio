@@ -1,0 +1,712 @@
+/* =========================================================
+   COMPONENTES COMPARTILHADOS (navbar, idioma, tema, footer)
+   Usado em todas as páginas. Classes com prefixo .sh-
+========================================================= */
+
+/* O rodapé é um bloco editorial invertido (tinta sobre papel no escuro e vice-versa
+   mantém sempre fundo escuro): redefine os tokens locais. */
+.sh-footer {
+    --sh-text: #F3F0EA;
+    --sh-muted: #B2AFA8;
+    --sh-border: rgba(243, 240, 234, 0.14);
+    --sh-accent: #B8A2FF;
+    --sh-accent-text: #B8A2FF;
+    --sh-accent-soft: rgba(184, 162, 255, 0.14);
+    --sh-footer-bg: #171717;
+}
+
+.sh-skip {
+    position: fixed;
+    top: -64px;
+    left: 16px;
+    z-index: 3000;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--sh-accent);
+    color: var(--color-on-accent);
+    font: 600 14px var(--sh-font);
+}
+
+.sh-skip:focus {
+    top: 16px;
+}
+
+.sh-header,
+.sh-footer {
+    font-family: var(--sh-font);
+    line-height: 1.5;
+    text-align: left;
+}
+
+.sh-header *,
+.sh-footer * {
+    box-sizing: border-box;
+}
+
+.sh-header a,
+.sh-footer a {
+    text-decoration: none;
+}
+
+.sh-header ul,
+.sh-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sh-header :focus-visible,
+.sh-footer :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* ---------- NAVBAR ---------- */
+.sh-header {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+.sh-nav {
+    pointer-events: auto;
+    width: min(1180px, calc(100% - 32px));
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 14px 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: 999px;
+    background: var(--sh-bg);
+    border: 1px solid var(--sh-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sh-nav.scrolled {
+    background: var(--sh-bg-scrolled);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.sh-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--sh-text);
+}
+
+.sh-logo img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
+}
+
+.sh-logo-light {
+    display: none !important;
+}
+
+html[data-theme="light"] .sh-logo-dark {
+    display: none !important;
+}
+
+html[data-theme="light"] .sh-logo-light {
+    display: block !important;
+}
+
+.sh-logo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sh-accent);
+    box-shadow: 0 0 18px var(--sh-accent);
+}
+
+.sh-menu {
+    display: flex;
+    gap: 34px;
+}
+
+.sh-menu a {
+    position: relative;
+    padding: 6px 0;
+    color: var(--sh-muted);
+    font-size: 0.92rem;
+    transition: color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-menu a:hover {
+    color: var(--sh-text);
+}}.sh-menu a.active {
+    color: var(--sh-text);
+}
+
+.sh-menu a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sh-accent);
+}
+
+.sh-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* idioma */
+.sh-lang {
+    display: flex;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--sh-border);
+}
+
+.sh-lang button {
+    min-width: 36px;
+    height: 32px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sh-muted);
+    font: 600 0.74rem var(--sh-font);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-lang button:hover {
+    color: var(--sh-text);
+}}
+
+.sh-lang button[aria-pressed="true"] {
+    background: var(--sh-accent);
+    color: var(--color-on-accent);
+}
+
+/* tema e menu */
+.sh-theme,
+.sh-menu-toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--sh-border);
+    background: transparent;
+    color: var(--sh-text);
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-theme:hover, .sh-menu-toggle:hover {
+    background: var(--sh-accent-soft);
+    border-color: var(--sh-accent);
+}}
+
+.sh-theme svg {
+    width: 18px;
+    height: 18px;
+}
+
+.sh-icon-sun {
+    display: none;
+}
+
+html[data-theme="light"] .sh-icon-moon {
+    display: none;
+}
+
+html[data-theme="light"] .sh-icon-sun {
+    display: block;
+}
+
+.sh-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sh-menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.sh-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.sh-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.sh-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------- FOOTER ---------- */
+.sh-footer {
+    position: relative;
+    z-index: 2;
+    clear: both;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 58px 0 24px;
+    background: var(--sh-footer-bg);
+    color: var(--sh-text);
+    border-top: 1px solid var(--sh-border);
+    font-family: var(--sh-font);
+}
+
+.sh-footer::before {
+    position: absolute;
+    z-index: -1;
+    top: -220px;
+    right: max(-140px, calc((100vw - 1180px) / 2 - 200px));
+    width: clamp(360px, 44vw, 620px);
+    height: clamp(300px, 34vw, 460px);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, var(--sh-accent-soft) 0%, transparent 70%);
+    opacity: 0.42;
+    filter: blur(54px);
+    content: "";
+    pointer-events: none;
+    animation: sh-footer-ambient 18s ease-in-out infinite alternate;
+}
+
+@keyframes sh-footer-ambient {
+    from {
+        transform: translate3d(0, 0, 0) scale(0.96);
+    }
+
+    to {
+        transform: translate3d(-24px, 18px, 0) scale(1.04);
+    }
+}
+
+.sh-footer-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.sh-footer-cta {
+    padding-bottom: 38px;
+}
+
+.sh-footer-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--sh-muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sh-footer-kicker::before {
+    width: 25px;
+    height: 1px;
+    background: var(--sh-accent);
+    content: "";
+}
+
+.sh-footer-cta-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.sh-footer-copy {
+    max-width: 650px;
+}
+
+.sh-footer-cta h2 {
+    margin: 0;
+    color: var(--sh-text);
+    font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.05em;
+    text-transform: none;
+}
+
+.sh-footer-copy p {
+    margin: 10px 0 0;
+    color: var(--sh-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.sh-footer-email {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 8px;
+    color: var(--sh-text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.sh-footer-email::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--sh-border);
+    content: "";
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: background 0.2s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-email:hover {
+    color: var(--sh-accent-text);
+}}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-email:hover::after {
+    background: var(--sh-accent);
+    transform: scaleX(0.72);
+}}
+
+.sh-footer-email svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-email:hover svg {
+    transform: translateX(4px);
+}}
+
+.sh-footer-bottom {
+    min-height: 72px;
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 28px;
+    border-top: 1px solid var(--sh-border);
+    color: var(--sh-muted);
+    font-size: 0.8rem;
+}
+
+.sh-footer-signature {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--sh-text);
+}
+
+.sh-signature-mark {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--sh-border);
+    border-color: color-mix(in srgb, var(--sh-accent) 32%, var(--sh-border));
+    border-radius: 50%;
+    color: var(--sh-text);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.sh-signature-mark::after {
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--sh-border);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+    transition: border-color 0.25s ease, inset 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-signature:hover .sh-signature-mark {
+    border-color: var(--sh-accent);
+    background: var(--sh-accent-soft);
+    transform: rotate(-6deg);
+}}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-signature:hover .sh-signature-mark::after {
+    inset: 2px;
+    border-color: color-mix(in srgb, var(--sh-accent) 45%, transparent);
+}}
+
+.sh-signature-name {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.sh-signature-role {
+    display: block;
+    margin-top: 4px;
+    color: var(--sh-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.015em;
+}
+
+.sh-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.sh-footer-socials a {
+    position: relative;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--sh-muted);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sh-footer-socials a::after {
+    position: absolute;
+    right: 0;
+    bottom: 7px;
+    left: 0;
+    height: 1px;
+    background: var(--sh-accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-socials a:hover {
+    color: var(--sh-text);
+    transform: translateY(-1px);
+}}
+
+@media (hover: hover) and (pointer: fine) {.sh-footer-socials a:hover::after {
+    transform: scaleX(1);
+}}
+
+.sh-copyright {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.sh-top {
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--sh-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--sh-text);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-top:hover {
+    border-color: var(--sh-accent);
+    background: var(--sh-accent-soft);
+    color: var(--sh-accent-text);
+    transform: translateY(-2px);
+}}
+
+.sh-top svg {
+    transition: transform 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {.sh-top:hover svg {
+    transform: translateY(-2px);
+}}
+
+.sh-top svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 900px) {
+    .sh-header {
+        top: 12px;
+    }
+
+    .sh-nav {
+        height: 62px;
+        padding: 0 10px 0 18px;
+    }
+
+    .sh-menu-toggle {
+        display: inline-flex;
+    }
+
+    .sh-menu {
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        pointer-events: auto;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 22px !important;
+        border-radius: 24px;
+        background: var(--sh-solid);
+        border: 1px solid var(--sh-border);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .sh-nav {
+        position: relative;
+    }
+
+    .sh-menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .sh-menu a {
+        display: block;
+        padding: 16px 0;
+        font-size: 1rem;
+    }
+
+    .sh-menu li+li {
+        border-top: 1px solid var(--sh-border);
+    }
+
+    .sh-menu a.active::after {
+        display: none;
+    }
+
+    .sh-menu a.active {
+        color: var(--sh-accent-text);
+    }
+}
+
+@media (max-width: 560px) {
+    .sh-footer {
+        padding: 32px 0 18px;
+    }
+
+    .sh-footer-inner {
+        width: min(100% - 36px, 1180px);
+    }
+
+    .sh-footer-cta {
+        padding-bottom: 25px;
+    }
+
+    .sh-footer-kicker {
+        margin-bottom: 14px;
+    }
+
+    .sh-footer-cta-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .sh-footer-copy {
+        max-width: 32ch;
+    }
+
+    .sh-footer-cta h2 {
+        font-size: clamp(1.4rem, 6.5vw, 1.75rem);
+    }
+
+    .sh-footer-bottom {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 14px;
+        padding-top: 14px;
+    }
+
+    .sh-footer-socials {
+        grid-column: 1;
+        grid-row: 2;
+        gap: 20px;
+    }
+
+    .sh-copyright {
+        grid-column: 1;
+        grid-row: 3;
+        white-space: normal;
+    }
+
+    .sh-top {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        align-self: center;
+    }
+
+    .sh-footer-socials a {
+        min-height: 44px;
+    }
+
+    .sh-lang button {
+        min-width: 32px;
+        padding: 0 6px;
+    }
+
+    .sh-logo-dot {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    .sh-nav,
+    .sh-menu,
+    .sh-top,
+    .sh-theme,
+    .sh-footer-email,
+    .sh-footer-email svg,
+    .sh-footer-email::after,
+    .sh-footer-socials a,
+    .sh-footer-socials a::after,
+    .sh-signature-mark,
+    .sh-signature-mark::after,
+    .sh-top svg {
+        transition: none;
+    }
+
+    .sh-footer::before {
+        animation: none;
+    }
+}

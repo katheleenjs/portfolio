@@ -1,0 +1,286 @@
+/* =========================================================
+   KJ PORTFOLIO — DESIGN TOKENS (Hybrid Plus)
+   Carregado primeiro em todas as páginas.
+
+   Camadas:
+   1. Paleta de marca (valores brutos, nunca usados direto em componentes)
+   2. Tokens semânticos por tema (--color-*)
+   3. Tipografia, espaçamento, raio, movimento
+   4. Pontes de compatibilidade (--sh-* e variáveis da Home)
+   5. Base global (foco, imagens, movimento reduzido)
+
+   Cada case mantém a paleta própria do projeto (Fake Fraud, EcoViva,
+   SN); os tokens abaixo governam a "casca" comum e a Home.
+
+   Contraste (WCAG, medido):
+   - #171717 sobre #F3F0EA ....... 15,76:1
+   - #B8A2FF sobre #171717 ........ 8,24:1   (texto de destaque no escuro)
+   - #171717 sobre #B8A2FF ........ 8,24:1   (texto sobre preenchimento)
+   - #5B45C9 sobre #F3F0EA ........ 5,88:1   (texto de destaque no claro)
+   - #B8A2FF e #8E7CE8 sobre #F3F0EA: 1,91:1 e 2,98:1 → só preenchimento,
+     linhas e elementos gráficos, nunca texto.
+========================================================= */
+
+:root {
+    /* 1. PALETA DE MARCA */
+    --kj-paper: #F3F0EA;
+    --kj-ink: #171717;
+    --kj-cobalt: #B8A2FF;
+    --kj-cobalt-deep: #8E7CE8;
+    --kj-cobalt-text: #5B45C9;   /* derivado: violeta legível sobre o papel */
+    --kj-sand: #D9E7D7;
+    --kj-pink: #F1C9A8;
+
+    /* 3. TIPOGRAFIA */
+    --font-display: "Syne", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+    --text-xl: clamp(1.4rem, 1.15rem + 1.1vw, 2rem);
+    --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+    --text-display: clamp(2.6rem, 1.4rem + 6vw, 6.5rem);
+
+    /* Espaçamento (base 4px) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+    --space-9: 7rem;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    --grid-max: 1220px;          /* mesma régua do .container (cabeçalho, Sobre, Contato) */
+    --grid-inline: 92%;
+    --grid-gutter: clamp(1rem, 4vw, 2rem);
+
+    /* Movimento */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-fast: 140ms;
+    --dur-base: 240ms;
+    --dur-slow: 600ms;
+
+    /* Alvo mínimo de interação (padrão do projeto; WCAG 2.5.8 exige 24px) */
+    --target-min: 44px;
+
+    /* Elevação: 0 = página, 1 = card, 2 = card em hover/menu, 3 = overlay */
+    --elevation-0: none;
+    --elevation-1: var(--shadow-sm);
+    --elevation-2: var(--shadow-md);
+    --elevation-3: var(--shadow-lg);
+
+    /* Breakpoints (mobile-first). CSS não aceita var() em @media: estes valores
+       são a fonte da verdade documental e podem ser lidos por JS. */
+    --bp-sm: 480px;
+    --bp-md: 768px;
+    --bp-lg: 1024px;
+    --bp-xl: 1280px;
+
+    /* Medida de leitura */
+    --measure: 68ch;
+
+    --z-header: 1000;
+    --z-overlay: 2000;
+}
+
+/* 2. TEMA ESCURO (padrão; o script do <head> define data-theme antes da pintura) */
+:root,
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-background: #171717;
+    --color-surface: #1F1F1F;
+    --color-surface-elevated: #282828;
+    --color-surface-sunken: #121212;
+
+    --color-text-primary: #F3F0EA;
+    --color-text-secondary: #B2AFA8;
+    --color-text-tertiary: #9C9992;
+
+    --color-border: rgba(243, 240, 234, 0.12);
+    --color-border-strong: rgba(243, 240, 234, 0.5);
+
+    --color-accent: #B8A2FF;
+    --color-accent-secondary: #8E7CE8;
+    --color-accent-text: #B8A2FF;
+    --color-accent-soft: rgba(184, 162, 255, 0.14);
+    --color-on-accent: #171717;
+
+    --color-highlight-sage: #D9E7D7;
+    --color-highlight-peach: #F1C9A8;
+    --color-on-highlight: #171717;
+
+    --color-accent-hover: #C8B8FF;
+    --color-accent-active: #A68FF5;
+    --color-link: #B8A2FF;
+    --color-link-hover: #D3C6FF;
+
+    --color-border-control: #8A8782;       /* borda de campos e botões secundários (≥3:1) */
+    --color-disabled-text: #7A7772;
+    --color-disabled-surface: #262626;
+
+    --color-success: #7BD99B;
+    --color-warning: #F2C078;
+    --color-error: #FF9B9B;
+    --color-success-surface: rgba(123, 217, 155, 0.14);
+    --color-warning-surface: rgba(242, 192, 120, 0.14);
+    --color-error-surface: rgba(255, 155, 155, 0.14);
+
+    --color-focus: #B8A2FF;
+    --color-header: rgba(23, 23, 23, 0.72);
+    --color-header-scrolled: rgba(23, 23, 23, 0.9);
+    --color-glow: rgba(184, 162, 255, 0.28);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.45);
+
+    /* logo: arquivo branco no escuro */
+    --logo-light-display: none;
+    --logo-dark-display: inline-block;
+}
+
+/* TEMA CLARO */
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --color-background: #F3F0EA;
+    --color-surface: #FBF9F5;
+    --color-surface-elevated: #FFFFFF;
+    --color-surface-sunken: #E9E5DD;
+
+    --color-text-primary: #171717;
+    --color-text-secondary: #5C5A55;
+    --color-text-tertiary: #65625C;
+
+    --color-border: rgba(23, 23, 23, 0.14);
+    --color-border-strong: rgba(23, 23, 23, 0.55);
+
+    --color-accent: #B8A2FF;
+    --color-accent-secondary: #8E7CE8;
+    --color-accent-text: #5B45C9;
+    --color-accent-soft: rgba(142, 124, 232, 0.16);
+    --color-on-accent: #171717;
+
+    --color-highlight-sage: #D9E7D7;
+    --color-highlight-peach: #F1C9A8;
+    --color-on-highlight: #171717;
+
+    --color-accent-hover: #A68FF5;
+    --color-accent-active: #9078EC;
+    --color-link: #5B45C9;
+    --color-link-hover: #46339F;
+
+    --color-border-control: #77746E;
+    --color-disabled-text: #7A776F;
+    --color-disabled-surface: #E6E2DA;
+
+    --color-success: #17653A;
+    --color-warning: #7A4A00;
+    --color-error: #B3261E;
+    --color-success-surface: rgba(23, 101, 58, 0.1);
+    --color-warning-surface: rgba(122, 74, 0, 0.1);
+    --color-error-surface: rgba(179, 38, 30, 0.1);
+
+    --color-focus: #5B45C9;
+    --color-header: rgba(243, 240, 234, 0.78);
+    --color-header-scrolled: rgba(243, 240, 234, 0.94);
+    --color-glow: rgba(142, 124, 232, 0.22);
+
+    --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.08);
+    --shadow-md: 0 12px 32px rgba(23, 23, 23, 0.1);
+    --shadow-lg: 0 28px 70px rgba(23, 23, 23, 0.14);
+
+    --logo-light-display: inline-block;
+    --logo-dark-display: none;
+}
+
+/* 4. PONTES DE COMPATIBILIDADE
+   Componentes compartilhados (.sh-*) */
+:root {
+    --sh-bg: var(--color-header);
+    --sh-bg-scrolled: var(--color-header-scrolled);
+    --sh-solid: var(--color-surface-elevated);
+    --sh-text: var(--color-text-primary);
+    --sh-muted: var(--color-text-secondary);
+    --sh-border: var(--color-border);
+    --sh-accent: var(--color-accent);
+    --sh-accent-text: var(--color-accent-text);
+    --sh-accent-soft: var(--color-accent-soft);
+    --sh-footer-bg: var(--kj-ink);
+    --sh-font: var(--font-display);
+}
+
+/* Home (style.css): variáveis antigas apontam para os tokens.
+   Escopo restrito à Home para não alterar a paleta própria dos cases. */
+html[data-theme] body[data-sh-home] {
+    --bg: var(--color-background);
+    --surface: var(--color-surface);
+    --card: var(--color-surface);
+    --text: var(--color-text-primary);
+    --text-secondary: var(--color-text-secondary);
+    --gray: var(--color-text-tertiary);
+    --border: var(--color-border);
+    --primary: var(--color-accent-secondary);
+    --primary-light: var(--color-accent);
+    --purple: var(--color-accent-secondary);
+    --purpleLight: var(--color-accent);
+    --hover: var(--color-accent-secondary);
+    --tag: var(--color-accent-soft);
+    --tag-text: var(--color-text-primary);
+}
+
+/* 5. BASE GLOBAL */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Rótulos técnicos (categorias, numeração, metadados) */
+.kj-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
