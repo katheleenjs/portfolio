@@ -5,5 +5,5 @@ export const links = {
   linkedin: 'https://linkedin.com/in/katheleenjesus/',
   github: 'https://github.com/katheleenjs',
   instagram: null,
-  cv: './KatheleenJdsCV.pdf',
+  cv: './Katheleen_Jesus_Curriculo.pdf',
 };
